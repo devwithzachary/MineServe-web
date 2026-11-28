@@ -93,27 +93,185 @@
 
         <section id="v1-8-1" class="doc-section">
           <h2>v1.8.1 (2026-11-24)</h2>
+          <h3>What's Changed</h3>
           <ul>
-            <li>Hardened Linux packaging (<span class="mono">.deb</span>, <span class="mono">.rpm</span>, <span class="mono">PKGBUILD</span>, <span class="mono">install.sh</span>, Docker) with <span class="mono">0755</span> permissions, <span class="mono">sysusers</span>, and systemd service units.</li>
-            <li>Improved Desktop GUI system tray readiness, async server data refreshes, Live Map tile stability, and clean process shutdown hooks.</li>
-            <li>Hardened path traversal checks, per-username login rate limiting, SSE permission re-validation, and Play Store build compliance.</li>
+            <li>Updated Google Play Store builds to hide external donation links and GitHub self-update prompts while keeping them on direct APK and F-Droid builds.</li>
+            <li>Updated Linux packages and Docker builds so headless containers no longer require an Android SDK and Linux binaries install with executable permissions and desktop icons.</li>
+            <li>Updated the desktop app to shut down running servers cleanly on exit and keep UI refreshes responsive in the background.</li>
+          </ul>
+          <h3>What's Fixed</h3>
+          <ul>
+            <li>Fixed Bore and MineServe Cloud tunnels crashing on Android 6 through 12, wired Keep Screen Awake on the Android console, and respected custom JVM flags.</li>
+            <li>Fixed Playit.gg port detection, password reset reloading on running Linux headless servers, and Live Map tile loading when panning quickly.</li>
+            <li>Fixed the chunk pruner to skip Minecraft 1.20.5+ compressed and external chunk files safely, and fixed Forge, NeoForge, and proxy searches on Modrinth.</li>
+            <li>Fixed file path validation, per-username login rate limiting, session revocation, web admin telemetry charts, and cloud backup loading.</li>
           </ul>
         </section>
 
         <section id="v1-8-0" class="doc-section">
           <h2>v1.8.0 (2026-11-23)</h2>
+          <h3>What's New</h3>
           <ul>
-            <li><strong>Native Linux Desktop GUI &amp; Headless Engine:</strong> Zero-PRoot <span class="mono">ProcessBuilder</span> execution, <span class="mono">/proc</span> telemetry, Crash Watchdog, and portable Adoptium OpenJDK 8/17/21/25 management.</li>
-            <li><strong>Multi-User RBAC &amp; Audit Log:</strong> Owner, Admin, Moderator, and Viewer roles with per-server access scoping, active session revocation, and CSV audit export.</li>
-            <li><strong>Real-Time SSE &amp; Full File Manager:</strong> 2,000-line streaming console, drag-and-drop uploads, <span class="mono">.zip</span> extraction, and <span class="mono">.mrpack</span> client-only mod filtering.</li>
+            <li>Added native Linux Desktop GUI and headless server beta support with system tray integration, HiDPI scaling, portable OpenJDK downloads, firewall detection, and systemd setup.</li>
+            <li>Added multi-user web admin accounts with Owner, Admin, Moderator, and Viewer roles, per-server access limits, session management, and CSV audit export.</li>
+            <li>Added real-time console streaming, drag-and-drop file uploads, Java runtime management, in-place upgrades, and <span class="mono">.zip</span> server imports in the web panel.</li>
+            <li>Added in-app 6-digit email code sign-in for MineServe Cloud and automatic disabling of client-only mods for <span class="mono">.mrpack</span> modpacks.</li>
+          </ul>
+          <h3>What's Changed</h3>
+          <ul>
+            <li>Changed Squaremap's default port from <span class="mono">8080</span> to <span class="mono">8081</span> to avoid colliding with the web admin panel, and smoothed Android first-run setup progress.</li>
+          </ul>
+          <h3>What's Fixed</h3>
+          <ul>
+            <li>Fixed web admin Restart only stopping the server, Live Map showing an installed state after uninstall, and MineServe Cloud tunnel reconnect loops.</li>
           </ul>
         </section>
 
         <section id="v1-7-0" class="doc-section">
           <h2>v1.7.0 (2026-11-19)</h2>
+          <h3>What's New</h3>
           <ul>
-            <li><strong>MineServe Cloud Integration:</strong> Optional <span class="mono">*.play.mineserve.app</span> and <span class="mono">*.playms.uk</span> vanity tunnels, remote Web Admin relays, and direct-to-R2 encrypted backups.</li>
-            <li><strong>Diagnostics &amp; Self-Test:</strong> Redacted logcat bundle export and one-tap DNS/Bore/Playit/UPnP connectivity self-tests.</li>
+            <li>Added optional MineServe Cloud integration for linking an account, reserving custom game and web panel subdomains, and syncing encrypted cloud backups.</li>
+            <li>Added an in-app diagnostics screen and web panel tool to capture redacted logs, run network self-tests, and export diagnostic <span class="mono">.zip</span> bundles.</li>
+            <li>Added chunk pre-generation around spawn and a visual <span class="mono">.mca</span> region file inspector in the World tab and web panel.</li>
+            <li>Added an Android home screen widget, a Quick Settings tile, battery and temperature auto-stop safeguards, and a What's New update guide.</li>
+          </ul>
+          <h3>What's Changed</h3>
+          <ul>
+            <li>Updated initial rootfs and server JAR downloads to stay active in the background and resume from partial downloads if interrupted.</li>
+            <li>Updated the terminal view to reflow text lines cleanly across both phone screens and wide browser windows.</li>
+          </ul>
+        </section>
+
+        <section id="v1-6-1" class="doc-section">
+          <h2>v1.6.1 (2026-11-16)</h2>
+          <h3>What's Changed</h3>
+          <ul>
+            <li>Enabled R8 code shrinking and optimization for smaller release APKs and F-Droid packaging compliance.</li>
+          </ul>
+        </section>
+
+        <section id="v1-6-0" class="doc-section">
+          <h2>v1.6.0 (2026-11-12)</h2>
+          <h3>What's New</h3>
+          <ul>
+            <li>Added full feature parity to the web admin panel for server creation, player management, world tools, live maps, backups, mods, and tunnels.</li>
+            <li>Added per-server Discord webhook alerts for server start, stop, crash, player join/leave events, and completed backups.</li>
+            <li>Added Velocity and BungeeCord proxy support with multi-server routing and internal <span class="mono">127.0.0.1</span> backend binding.</li>
+            <li>Added beta support for Mojang's official Bedrock Dedicated Server on Android and a manual Java version selector in Server Settings.</li>
+          </ul>
+          <h3>What's Fixed</h3>
+          <ul>
+            <li>Fixed NeoForge 21.x servers being assigned Java 8 instead of Java 21 on startup.</li>
+          </ul>
+        </section>
+
+        <section id="v1-5-1" class="doc-section">
+          <h2>v1.5.1 (2026-11-11)</h2>
+          <h3>What's Changed</h3>
+          <ul>
+            <li>Expanded supporter recognition on the Credits and About screens, added a Buy Me a Coffee link, and wrapped supporter chips cleanly across rows.</li>
+          </ul>
+        </section>
+
+        <section id="v1-5-0" class="doc-section">
+          <h2>v1.5.0 (2026-10-29)</h2>
+          <h3>What's New</h3>
+          <ul>
+            <li>Added a built-in LAN web remote admin panel with live console, file editor, metrics, QR code sharing, and rate-limited login.</li>
+            <li>Added automatic UPnP and NAT-PMP router port forwarding, F-Droid compliant Nextcloud/WebDAV/SAF cloud backup sync, and a one-tap Modrinth <span class="mono">.mrpack</span> importer.</li>
+            <li>Added rolling TPS and MSPT telemetry charts, lag diagnostics, Aikar's JVM flag presets, and low-storage warnings.</li>
+          </ul>
+          <h3>What's Fixed</h3>
+          <ul>
+            <li>Fixed the EULA link wrapping on narrow screens in the server creation wizard and improved mod toggle switch contrast.</li>
+          </ul>
+        </section>
+
+        <section id="v1-4-2" class="doc-section">
+          <h2>v1.4.2 (2026-10-29)</h2>
+          <h3>What's Changed</h3>
+          <ul>
+            <li>Updated initial Android setup to stream OpenJDK 21 install logs with retry controls and scaled wizard RAM limits to total device memory.</li>
+          </ul>
+          <h3>What's Fixed</h3>
+          <ul>
+            <li>Fixed <span class="mono">apt-get</span> and <span class="mono">dpkg</span> failures and SELinux permission log spam under PRoot on <span class="mono">x86_64</span> Android devices, and kept console logs visible across startup errors.</li>
+          </ul>
+        </section>
+
+        <section id="v1-4-1" class="doc-section">
+          <h2>v1.4.1 (2026-10-20)</h2>
+          <h3>What's Changed</h3>
+          <ul>
+            <li>Updated the server wizard to require explicit Minecraft EULA acceptance, disabled Android cloud backup for app data, and disabled startup update checks by default.</li>
+            <li>Pinned <span class="mono">playit-agent</span> and <span class="mono">bore</span> sources as git submodules and removed unofficial archive mirror fallbacks for F-Droid compliance.</li>
+          </ul>
+        </section>
+
+        <section id="v1-4-0" class="doc-section">
+          <h2>v1.4.0 (2026-10-02)</h2>
+          <h3>What's New</h3>
+          <ul>
+            <li>Added Minecraft Forge support (1.1 through 1.20+) and historical Vanilla versions down to 1.0 with automatic Java 8 mapping.</li>
+            <li>Added in-app <span class="mono">.zip</span> extraction, batch file imports, visual whitelist/op/ban tables, dynamic RAM adjustment, and port conflict warnings.</li>
+          </ul>
+          <h3>What's Changed</h3>
+          <ul>
+            <li>Moved Playit.gg and Bore tunneling agents to native Android processes to reduce multiplayer latency and jitter.</li>
+          </ul>
+          <h3>What's Fixed</h3>
+          <ul>
+            <li>Fixed NeoForge upgrades leaving older server JARs behind and fixed boolean parsing in <span class="mono">server.properties</span>.</li>
+          </ul>
+        </section>
+
+        <section id="v1-3-1" class="doc-section">
+          <h2>v1.3.1 (2026-09-17)</h2>
+          <h3>What's New</h3>
+          <ul>
+            <li>Added manual backup deletion, automatic retention limits for scheduled backups, and full-world Live Map rendering across all dimensions.</li>
+          </ul>
+          <h3>What's Fixed</h3>
+          <ul>
+            <li>Fixed standby auto-wake port retries, added Bedrock standby server list status, fixed Live Map WebView leaks, and improved Android 6.0 compatibility.</li>
+          </ul>
+        </section>
+
+        <section id="v1-3-0" class="doc-section">
+          <h2>v1.3.0 (2026-09-10)</h2>
+          <h3>What's New</h3>
+          <ul>
+            <li>Added smart idle auto-shutdown, auto-wake on ping, an Automation tab with cron schedules, and customizable console macros and command history.</li>
+            <li>Added one-tap Paper/Purpur updates, in-place Minecraft version upgrades, <span class="mono">.zip</span>/<span class="mono">.mcworld</span> world import/export, chunk pruning, and Squaremap live maps.</li>
+          </ul>
+        </section>
+
+        <section id="v1-2-0" class="doc-section">
+          <h2>v1.2.0 (2026-09-02)</h2>
+          <h3>What's New</h3>
+          <ul>
+            <li>Added an in-app file explorer and syntax-highlighted config editor, a crash log analyzer with one-tap fixes, live TPS/MSPT diagnostics, and local timezone log timestamps.</li>
+          </ul>
+          <h3>What's Fixed</h3>
+          <ul>
+            <li>Fixed Playit.gg public tunnel address detection and claim banner dismissal.</li>
+          </ul>
+        </section>
+
+        <section id="v1-1-0" class="doc-section">
+          <h2>v1.1.0 (2026-08-28)</h2>
+          <h3>What's New</h3>
+          <ul>
+            <li>Added public multiplayer tunneling via <span class="mono">bore.pub</span> and Playit.gg, QR code and Bedrock deep-link sharing, scrollable terminal selection, and optional GitHub update checks.</li>
+          </ul>
+        </section>
+
+        <section id="v1-0-0" class="doc-section">
+          <h2>v1.0.0 (2026-08-26)</h2>
+          <h3>What's New</h3>
+          <ul>
+            <li>Initial release of MineServe for rootless Android with Paper, Purpur, Folia, Fabric, NeoForge, Vanilla, Bedrock cross-play, automatic OpenJDK 8/17/21/25, Modrinth downloads, live terminal, metrics, and <span class="mono">.zip</span> backups.</li>
           </ul>
         </section>
       </article>
@@ -125,6 +283,18 @@
           <a href="#v1-8-1">v1.8.1</a>
           <a href="#v1-8-0">v1.8.0</a>
           <a href="#v1-7-0">v1.7.0</a>
+          <a href="#v1-6-1">v1.6.1</a>
+          <a href="#v1-6-0">v1.6.0</a>
+          <a href="#v1-5-1">v1.5.1</a>
+          <a href="#v1-5-0">v1.5.0</a>
+          <a href="#v1-4-2">v1.4.2</a>
+          <a href="#v1-4-1">v1.4.1</a>
+          <a href="#v1-4-0">v1.4.0</a>
+          <a href="#v1-3-1">v1.3.1</a>
+          <a href="#v1-3-0">v1.3.0</a>
+          <a href="#v1-2-0">v1.2.0</a>
+          <a href="#v1-1-0">v1.1.0</a>
+          <a href="#v1-0-0">v1.0.0</a>
         </nav>
       </aside>
     </div>

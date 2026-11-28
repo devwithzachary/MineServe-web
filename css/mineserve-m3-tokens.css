@@ -1,8 +1,4 @@
-/* ==========================================================================
-   MineServe Material Design 3 Tokens ("Obsidian & Ore")
-   Single canonical hex token file for mineserve.app.
-   Zero raw hex literals allowed outside this file.
-   ========================================================================== */
+/* MineServe Material Design 3 Tokens ("Obsidian & Ore") - Single canonical hex token file for mineserve.app. - Zero raw hex literals allowed outside this file. */
 
 :root,
 [data-theme="dark"] {
@@ -133,9 +129,7 @@
   --ms-console-err: #F87171;
 }
 
-/* ==========================================================================
-   Reusable Material Design 3 Component Primitives
-   ========================================================================== */
+/* Reusable Material Design 3 Component Primitives */
 
 .m3-card {
   background: var(--md-sys-color-surface-container);
