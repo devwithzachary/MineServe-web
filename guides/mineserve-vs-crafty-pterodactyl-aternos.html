@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MineServe vs Crafty Controller vs Pterodactyl vs Aternos (2026 Comparison)</title>
+  <meta name="description" content="Honest side-by-side comparison of MineServe, Crafty Controller, Pterodactyl, and Aternos covering setup complexity, RAM limits, built-in tunnels, mobile hosting, and licensing.">
+  <link rel="canonical" href="https://mineserve.app/guides/mineserve-vs-crafty-pterodactyl-aternos.html">
+
+  <meta property="og:title" content="MineServe vs Crafty Controller vs Pterodactyl vs Aternos">
+  <meta property="og:description" content="Compare setup, hardware requirements, tunnels, mobile hosting, and licensing across the top free Minecraft server tools.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mineserve.app/guides/mineserve-vs-crafty-pterodactyl-aternos.html">
+  <meta property="og:image" content="https://mineserve.app/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mineserve.app/assets/og-cover.png">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/mineserve-m3-tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="https://stats.devwithzachary.com/stats"
+    data-website-id="0f927c80-a65d-484a-ac6d-f5de10c83bec"
+    data-domains="mineserve.app"></script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mineserve_web_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does MineServe compare to Crafty Controller?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both are free, GPL-3.0 open-source, self-hosted Minecraft panels with RBAC and a web interface. Crafty Controller focuses on Python-based web management for Linux, Docker, and Windows, while MineServe adds a native Desktop app (Windows, macOS, Linux), rootless Android hosting, automatic multi-version Java downloads, and built-in bore.pub, Playit.gg, and UPnP tunnels."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I use MineServe or Pterodactyl?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use Pterodactyl (or Pelican) if you manage a multi-tenant VPS or hosting business that needs separate Docker containers per game server and already runs Nginx, MariaDB, Redis, and Wings. Use MineServe if you want a single-command desktop, homelab, or Docker setup with zero external database dependencies and built-in tunnels."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When is Aternos better than MineServe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Aternos is better if you do not have any PC, Mac, Linux machine, or Android phone available to leave running, because Aternos runs on their cloud servers. MineServe is better if you have your own device and want zero queues, zero ads, full file/mod access, and full control over RAM."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header id="site-header" class="site-header">
+    <div class="container nav-inner" id="nav-inner">
+      <a href="../index.html" class="brand">
+        <img src="../assets/logo.svg" data-fallback-src="../assets/logo.png" alt="MineServe Logo" width="34" height="34">
+        <span>MineServe</span>
+        <span class="version-pill">v2.0.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html#features">Features</a>
+        <a href="../guides.html">Guides</a>
+        <a href="../changelog.html">Changelog</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Switch to light mode" title="Toggle Light / Dark theme">
+          <svg id="theme-icon-sun" class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17q-2.075 0-3.537-1.463T7 12t1.463-3.537T12 7t3.538 1.463T17 12t-1.463 3.538T12 17m-7-4H1v-2h4zm18 0h-4v-2h4zM11 5V1h2v4zm0 18v-4h2v4zM6.4 7.75L3.875 5.325L5.3 3.85l2.4 2.5zm12.3 12.4l-2.425-2.525L17.6 16.25l2.525 2.425zM16.25 6.4l2.425-2.525L20.15 5.3l-2.5 2.4zM3.85 18.7l2.525-2.425L7.75 17.6l-2.425 2.525z"/></svg>
+          <svg id="theme-icon-moon" class="ms-icon hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21q-3.75 0-6.375-2.625T3 12t2.625-6.375T12 3q.35 0 .688.025t.662.075q-1.025.725-1.638 1.888T11.1 7.5q0 2.25 1.575 3.825T16.5 12.9q1.375 0 2.525-.613T20.9 10.65q.05.325.075.662T21 12q0 3.75-2.625 6.375T12 21"/></svg>
+        </button>
+        <a href="../index.html#download" class="btn btn-tonal btn-sm">Download</a>
+      </div>
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation" aria-expanded="false">
+        <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-2h18v2zm0-5v-2h18v2zm0-5V6h18v2z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-shell">
+      <article class="doc-article">
+        <div class="doc-header">
+          <h1>MineServe vs Crafty Controller vs Pterodactyl vs Aternos</h1>
+          <div class="doc-meta">Neutral 2026 Comparison · Choosing the Right Minecraft Server Tool</div>
+        </div>
+
+        <p>Every Minecraft server tool solves a different problem. Below is an honest comparison of MineServe, Crafty Controller, Pterodactyl, and Aternos so you can pick the right fit for your hardware and group.</p>
+
+        <section id="matrix" class="doc-section">
+          <h2>1. Side-by-Side Comparison</h2>
+          <div class="m3-table-wrap">
+            <table class="m3-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>MineServe</th>
+                  <th>Crafty Controller</th>
+                  <th>Pterodactyl</th>
+                  <th>Aternos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Platforms</td>
+                  <td>Android (rootless), Windows, macOS, Linux, Docker</td>
+                  <td>Linux, Docker, Windows, macOS</td>
+                  <td>Linux + Docker (VPS/bare metal)</td>
+                  <td>Cloud web browser only</td>
+                </tr>
+                <tr>
+                  <td>Setup Dependencies</td>
+                  <td>Zero (single app, 1-line script, or 1 container)</td>
+                  <td>Python or Docker</td>
+                  <td>Nginx, MariaDB, Redis, Docker, Wings</td>
+                  <td>Browser account (no local install)</td>
+                </tr>
+                <tr>
+                  <td>Built-In Tunnels</td>
+                  <td>Yes (UPnP, bore.pub, Playit.gg, optional Cloud)</td>
+                  <td>No (manual port forward or external tunnel)</td>
+                  <td>No (public VPS IP required)</td>
+                  <td>Yes (managed cloud IP)</td>
+                </tr>
+                <tr>
+                  <td>Auto Java Management</td>
+                  <td>Yes (isolated OpenJDK 8, 17, 21, 25)</td>
+                  <td>Partial / manual on some hosts</td>
+                  <td>Via Docker egg images</td>
+                  <td>Managed</td>
+                </tr>
+                <tr>
+                  <td>Queues &amp; Ads</td>
+                  <td>Zero queues, zero ads</td>
+                  <td>Zero queues, zero ads</td>
+                  <td>Zero queues, zero ads</td>
+                  <td>Wait queues, RAM caps, web ads</td>
+                </tr>
+                <tr>
+                  <td>License</td>
+                  <td>GPL-3.0 Open Source</td>
+                  <td>GPL-3.0 Open Source</td>
+                  <td>MIT Open Source</td>
+                  <td>Closed Source</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="when-to-choose" class="doc-section">
+          <h2>2. When to Choose Each Tool</h2>
+          <ul>
+            <li><strong>Choose MineServe</strong> if you want a single-step install on Windows, macOS, Linux, Docker, or Android with a native Desktop UI plus an <span class="mono">:8080</span> WebUI, automatic Java downloads, built-in <span class="mono">bore.pub</span>/<span class="mono">Playit.gg</span> tunnels, and Modrinth/Geyser automation.</li>
+            <li><strong>Choose Crafty Controller</strong> if you want a mature Python-based web dashboard on Linux or Docker and already handle port forwarding or reverse proxies yourself.</li>
+            <li><strong>Choose Pterodactyl (or Pelican)</strong> if you run a multi-tenant hosting operation or large VPS cluster and need strict per-server Docker isolation across many games, not just Minecraft.</li>
+            <li><strong>Choose Aternos</strong> if you do not have any computer or spare Android phone to leave running at home and do not mind queues or restricted plugin/mod selection.</li>
+          </ul>
+          <p>Ready to try MineServe? Follow the <a href="host-minecraft-server-free.html" class="doc-link">Free Minecraft Server Quick Start</a> or head to <a href="../index.html#download" class="doc-link">Downloads</a>.</p>
+        </section>
+      </article>
+
+      <aside class="doc-toc" aria-label="Table of Contents">
+        <div class="doc-toc-title">On This Page</div>
+        <nav>
+          <a href="#matrix">1. Side-by-Side Comparison</a>
+          <a href="#when-to-choose">2. When to Choose Each</a>
+          <a href="host-minecraft-server-free.html">Free Hosting Quick Start</a>
+          <a href="../guides.html">All Platform Guides</a>
+        </nav>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div>MineServe (GPL-3.0) · Not affiliated with Mojang or Microsoft.</div>
+        <div style="font-size: 12.5px; margin-top: 4px;">Operated by ZEDCEE LTD (Company No. 16425948) · 50 Princes Street, Ipswich, England, IP1 1RJ · <a href="mailto:devwithzachary@pm.me" class="doc-link">devwithzachary@pm.me</a></div>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../guides.html">Guides</a>
+        <a href="../changelog.html">Changelog</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+
+</html>

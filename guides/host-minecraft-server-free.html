@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Easily Host a Free Minecraft Server (PC, Mac, Linux, Docker &amp; Android) - MineServe</title>
+  <meta name="description" content="Step-by-step guide to hosting a free Minecraft Java or Bedrock server on Windows, macOS, Linux, Docker, or rootless Android without port forwarding using MineServe.">
+  <link rel="canonical" href="https://mineserve.app/guides/host-minecraft-server-free.html">
+
+  <meta property="og:title" content="How to Easily Host a Free Minecraft Server - MineServe">
+  <meta property="og:description" content="Host a free Minecraft server on PC, Mac, Linux, Docker, or Android in minutes with automatic Java setup and built-in tunnels.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mineserve.app/guides/host-minecraft-server-free.html">
+  <meta property="og:image" content="https://mineserve.app/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mineserve.app/assets/og-cover.png">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/mineserve-m3-tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="https://stats.devwithzachary.com/stats"
+    data-website-id="0f927c80-a65d-484a-ac6d-f5de10c83bec"
+    data-domains="mineserve.app"></script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mineserve_web_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "name": "How to Easily Host a Free Minecraft Server with MineServe",
+        "description": "Host a free Minecraft Java, Modded, or Bedrock server on Windows, macOS, Linux, Docker, or Android without manual Java installation or port forwarding.",
+        "totalTime": "PT3M",
+        "supply": [
+          { "@type": "HowToSupply", "name": "MineServe (free GPL-3.0 app)" },
+          { "@type": "HowToSupply", "name": "PC, Mac, Linux machine, Docker host, or Android 8.0+ device with at least 4 GB RAM" }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Install MineServe",
+            "text": "Download MineServe for Windows, macOS, Linux, Docker, or Android from mineserve.app."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Create a server in the 2-step wizard",
+            "text": "Pick Minecraft version and engine (PaperMC, Vanilla, Fabric, Forge, NeoForge, Paper + Geyser, or Bedrock), set server name and RAM, and click Create & Launch."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Share your server address",
+            "text": "Enable UPnP router forwarding or pick bore.pub or Playit.gg inside Management -> Networking so friends can join without manual port forwarding."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the easiest way to host a free Minecraft server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you have a Windows PC, Mac, Linux computer, or Android phone, MineServe lets you pick an engine, download Java automatically, and start a server in under three minutes with built-in bore.pub and Playit.gg tunnels so you do not need to touch router port forwarding."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much RAM does a free Minecraft server need?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Allocate 2 GB to 4 GB of RAM for Vanilla or PaperMC with a small group of friends, and 6 GB to 8 GB or more for Fabric, Forge, or NeoForge modpacks."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header id="site-header" class="site-header">
+    <div class="container nav-inner" id="nav-inner">
+      <a href="../index.html" class="brand">
+        <img src="../assets/logo.svg" data-fallback-src="../assets/logo.png" alt="MineServe Logo" width="34" height="34">
+        <span>MineServe</span>
+        <span class="version-pill">v2.0.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html#features">Features</a>
+        <a href="../guides.html">Guides</a>
+        <a href="../changelog.html">Changelog</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Switch to light mode" title="Toggle Light / Dark theme">
+          <svg id="theme-icon-sun" class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17q-2.075 0-3.537-1.463T7 12t1.463-3.537T12 7t3.538 1.463T17 12t-1.463 3.538T12 17m-7-4H1v-2h4zm18 0h-4v-2h4zM11 5V1h2v4zm0 18v-4h2v4zM6.4 7.75L3.875 5.325L5.3 3.85l2.4 2.5zm12.3 12.4l-2.425-2.525L17.6 16.25l2.525 2.425zM16.25 6.4l2.425-2.525L20.15 5.3l-2.5 2.4zM3.85 18.7l2.525-2.425L7.75 17.6l-2.425 2.525z"/></svg>
+          <svg id="theme-icon-moon" class="ms-icon hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21q-3.75 0-6.375-2.625T3 12t2.625-6.375T12 3q.35 0 .688.025t.662.075q-1.025.725-1.638 1.888T11.1 7.5q0 2.25 1.575 3.825T16.5 12.9q1.375 0 2.525-.613T20.9 10.65q.05.325.075.662T21 12q0 3.75-2.625 6.375T12 21"/></svg>
+        </button>
+        <a href="../index.html#download" class="btn btn-tonal btn-sm">Download</a>
+      </div>
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation" aria-expanded="false">
+        <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-2h18v2zm0-5v-2h18v2zm0-5V6h18v2z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-shell">
+      <article class="doc-article">
+        <div class="doc-header">
+          <h1>How to Easily Host a Free Minecraft Server</h1>
+          <div class="doc-meta">PC (Windows, macOS, Linux), Docker &amp; Android (No Root) · Updated for MineServe v2.0.0</div>
+        </div>
+
+        <p>Hosting a private Minecraft server for friends does not require paying a monthly host, hunting for Java installers, or editing router port-forwarding tables. With <a href="../index.html" class="doc-link">MineServe</a> (free, GPL-3.0 open source), you can run a Paper, Vanilla, Fabric, Forge, NeoForge, or Java + Bedrock cross-play server on hardware you already own in under three minutes.</p>
+
+        <section id="step-1" class="doc-section">
+          <h2>1. Install MineServe on Your Device</h2>
+          <ul>
+            <li><strong>Windows (x64):</strong> Run <span class="mono">winget install DevWithZachary.MineServe</span> or download the <span class="mono">.msi</span> / <span class="mono">.exe</span> installer from <a href="../index.html#download" class="doc-link">Downloads</a>.</li>
+            <li><strong>macOS (Apple Silicon &amp; Intel):</strong> Download the <span class="mono">.dmg</span> from <a href="../index.html#download" class="doc-link">Downloads</a> and drag MineServe to Applications.</li>
+            <li><strong>Linux (Desktop or Headless):</strong> Run one command:</li>
+          </ul>
+          <pre class="doc-code-block">curl -fsSL https://mineserve.app/install.sh | bash</pre>
+          <ul>
+            <li><strong>Docker (Homelab / Unraid / CasaOS / Proxmox):</strong></li>
+          </ul>
+          <pre class="doc-code-block">docker run -d --name mineserve \
+  -p 8080:8080 -p 8081:8081 \
+  -p 25565:25565/tcp -p 25565:25565/udp -p 19132:19132/udp \
+  -v mineserve-data:/data \
+  ghcr.io/devwithzachary/mineserve:latest</pre>
+          <ul>
+            <li><strong>Android (No Root):</strong> Install from <a href="https://play.google.com/store/apps/details?id=com.devwithzachary.mineserve" target="_blank" rel="noopener noreferrer" class="doc-link">Google Play</a> or <a href="https://f-droid.org/packages/com.devwithzachary.mineserve/" target="_blank" rel="noopener noreferrer" class="doc-link">F-Droid</a>.</li>
+          </ul>
+        </section>
+
+        <section id="step-2" class="doc-section">
+          <h2>2. Create Your Server in 2 Steps</h2>
+          <ol>
+            <li>Click <strong>+ New Server</strong> (or <strong>+ Create Server</strong> on Android).</li>
+            <li>Choose your Minecraft version and server software:
+              <ul>
+                <li><strong>PaperMC</strong> or <strong>Purpur</strong> for smooth survival with plugins.</li>
+                <li><strong>Paper + Geyser (Cross-Play)</strong> so PC Java players and Bedrock players (Xbox, PlayStation, Switch, iOS, Android) can play together.</li>
+                <li><strong>Fabric</strong>, <strong>NeoForge</strong>, or <strong>Forge</strong> for mods and <span class="mono">.mrpack</span> modpacks.</li>
+              </ul>
+            </li>
+            <li>Set your RAM allocation and click <strong>Create &amp; Launch</strong>. MineServe downloads the matching Adoptium OpenJDK version (Java 8, 17, 21, or 25) and server JAR automatically.</li>
+          </ol>
+        </section>
+
+        <section id="step-3" class="doc-section">
+          <h2>3. Let Friends Join Without Port Forwarding</h2>
+          <p>For friends on the same Wi-Fi, share the LAN address shown in the server header. For friends over the internet, open <strong>Management -&gt; Settings</strong> (or <strong>Settings</strong> on Android) and pick one of three built-in options:</p>
+          <ul>
+            <li><strong>bore.pub (Free):</strong> Instant public TCP address with zero router configuration, works behind CGNAT.</li>
+            <li><strong>Playit.gg (Free):</strong> Built-in tunnel supporting both Java TCP and Bedrock UDP.</li>
+            <li><strong>UPnP / NAT-PMP:</strong> One-click automatic port forwarding on supported home routers.</li>
+            <li><strong>MineServe Cloud (Optional):</strong> Adds a persistent <span class="mono">*.play.mineserve.app</span> address, remote HTTPS Web Admin, and encrypted Cloudflare R2 backups.</li>
+          </ul>
+        </section>
+
+        <section id="ram-guide" class="doc-section">
+          <h2>4. Recommended RAM Sizing</h2>
+          <ul>
+            <li><strong>2 GB to 4 GB:</strong> Vanilla, PaperMC, or Purpur with 2 to 8 friends.</li>
+            <li><strong>4 GB to 6 GB:</strong> Paper + GeyserMC cross-play or light Fabric modpacks.</li>
+            <li><strong>6 GB to 8 GB+:</strong> Heavy Forge or NeoForge modpacks.</li>
+          </ul>
+          <p>Want to compare MineServe against Crafty Controller, Pterodactyl, and Aternos? Read the <a href="mineserve-vs-crafty-pterodactyl-aternos.html" class="doc-link">2026 Minecraft Server Panel Comparison</a>.</p>
+        </section>
+      </article>
+
+      <aside class="doc-toc" aria-label="Table of Contents">
+        <div class="doc-toc-title">On This Page</div>
+        <nav>
+          <a href="#step-1">1. Install MineServe</a>
+          <a href="#step-2">2. Create Your Server</a>
+          <a href="#step-3">3. Friends Join Without Port Forwarding</a>
+          <a href="#ram-guide">4. Recommended RAM</a>
+          <a href="../guides.html">All Platform Guides</a>
+        </nav>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div>MineServe (GPL-3.0) · Not affiliated with Mojang or Microsoft.</div>
+        <div style="font-size: 12.5px; margin-top: 4px;">Operated by ZEDCEE LTD (Company No. 16425948) · 50 Princes Street, Ipswich, England, IP1 1RJ · <a href="mailto:devwithzachary@pm.me" class="doc-link">devwithzachary@pm.me</a></div>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../guides.html">Guides</a>
+        <a href="../changelog.html">Changelog</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+
+</html>

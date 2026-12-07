@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Host a Minecraft Java + Bedrock Cross-Play Server (Paper + GeyserMC) - MineServe</title>
+  <meta name="description" content="Host a Minecraft server where Java Edition (PC/Mac/Linux) and Bedrock Edition (Xbox, PlayStation, Switch, iOS, Android) play together using MineServe and Paper + GeyserMC.">
+  <link rel="canonical" href="https://mineserve.app/guides/java-bedrock-crossplay-server.html">
+
+  <meta property="og:title" content="How to Host a Minecraft Java + Bedrock Cross-Play Server">
+  <meta property="og:description" content="1-click Paper + GeyserMC + Floodgate cross-play setup on Windows, macOS, Linux, Docker, and Android with MineServe.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mineserve.app/guides/java-bedrock-crossplay-server.html">
+  <meta property="og:image" content="https://mineserve.app/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mineserve.app/assets/og-cover.png">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/mineserve-m3-tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="https://stats.devwithzachary.com/stats"
+    data-website-id="0f927c80-a65d-484a-ac6d-f5de10c83bec"
+    data-domains="mineserve.app"></script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mineserve_web_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Host a Minecraft Java + Bedrock Cross-Play Server with MineServe",
+    "description": "Set up PaperMC with GeyserMC and Floodgate in MineServe so Java and Bedrock players join the same world.",
+    "totalTime": "PT3M",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Select Paper + Geyser (Cross-Play) in Create Server",
+        "text": "Open MineServe, click New Server, and choose Paper + Geyser (Cross-Play) in Step 1."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Launch the server",
+        "text": "Click Create & Launch. MineServe downloads PaperMC, Geyser-Spigot, and Floodgate automatically and binds TCP port 25565 for Java and UDP port 19132 for Bedrock."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Share Java and Bedrock addresses",
+        "text": "Open the Share Server dialog for both Java and Bedrock connection details, or enable Playit.gg, UPnP (TCP + UDP), or MineServe Cloud Pro UDP relays for WAN play."
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header id="site-header" class="site-header">
+    <div class="container nav-inner" id="nav-inner">
+      <a href="../index.html" class="brand">
+        <img src="../assets/logo.svg" data-fallback-src="../assets/logo.png" alt="MineServe Logo" width="34" height="34">
+        <span>MineServe</span>
+        <span class="version-pill">v2.0.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html#features">Features</a>
+        <a href="../guides.html">Guides</a>
+        <a href="../changelog.html">Changelog</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Switch to light mode" title="Toggle Light / Dark theme">
+          <svg id="theme-icon-sun" class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17q-2.075 0-3.537-1.463T7 12t1.463-3.537T12 7t3.538 1.463T17 12t-1.463 3.538T12 17m-7-4H1v-2h4zm18 0h-4v-2h4zM11 5V1h2v4zm0 18v-4h2v4zM6.4 7.75L3.875 5.325L5.3 3.85l2.4 2.5zm12.3 12.4l-2.425-2.525L17.6 16.25l2.525 2.425zM16.25 6.4l2.425-2.525L20.15 5.3l-2.5 2.4zM3.85 18.7l2.525-2.425L7.75 17.6l-2.425 2.525z"/></svg>
+          <svg id="theme-icon-moon" class="ms-icon hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21q-3.75 0-6.375-2.625T3 12t2.625-6.375T12 3q.35 0 .688.025t.662.075q-1.025.725-1.638 1.888T11.1 7.5q0 2.25 1.575 3.825T16.5 12.9q1.375 0 2.525-.613T20.9 10.65q.05.325.075.662T21 12q0 3.75-2.625 6.375T12 21"/></svg>
+        </button>
+        <a href="../index.html#download" class="btn btn-tonal btn-sm">Download</a>
+      </div>
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation" aria-expanded="false">
+        <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-2h18v2zm0-5v-2h18v2zm0-5V6h18v2z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-shell">
+      <article class="doc-article">
+        <div class="doc-header">
+          <h1>How to Host a Java + Bedrock Cross-Play Server</h1>
+          <div class="doc-meta">PaperMC + GeyserMC + Floodgate · Automatic Setup in MineServe v2.0.0</div>
+        </div>
+
+        <p>MineServe includes built-in <strong>Paper + Geyser (Cross-Play)</strong> provisioning so friends on Minecraft Java Edition (Windows, macOS, Linux) and Bedrock Edition (iOS, Android, Xbox, PlayStation, Nintendo Switch) can play in the same world without manual plugin configuration.</p>
+
+        <section id="setup" class="doc-section">
+          <h2>1. Automatic Setup in MineServe</h2>
+          <ol>
+            <li>Open MineServe on <a href="../index.html#download" class="doc-link">Windows, macOS, Linux, Docker, or Android</a> and click <strong>+ New Server</strong>.</li>
+            <li>Select <strong>Paper + Geyser (Cross-Play)</strong> in Step 1.</li>
+            <li>Choose your RAM (4 GB recommended) and click <strong>Create &amp; Launch</strong>.</li>
+          </ol>
+          <p>MineServe automatically downloads PaperMC, the matching Geyser-Spigot plugin, and Floodgate so Bedrock players do not need a separate Java Edition account to join.</p>
+          <p><strong>macOS Note:</strong> Mojang does not publish a native macOS Bedrock Dedicated Server binary, so <strong>Paper + Geyser (Cross-Play)</strong> is the recommended way to host Bedrock players on a Mac.</p>
+        </section>
+
+        <section id="networking" class="doc-section">
+          <h2>2. Ports &amp; Multiplayer Networking (TCP + UDP)</h2>
+          <p>Cross-play uses two ports: <strong>TCP 25565</strong> for Java players and <strong>UDP 19132</strong> for Bedrock players.</p>
+          <ul>
+            <li><strong>On LAN / Wi-Fi:</strong> Click <strong>Share</strong> in the server header to see both the Java <span class="mono">IP:25565</span> and Bedrock <span class="mono">IP:19132</span> addresses (plus a one-tap Bedrock join link).</li>
+            <li><strong>Router Port Forwarding (UPnP / NAT-PMP):</strong> In <strong>Management -&gt; Settings</strong>, select <strong>Both (TCP + UDP)</strong> when forwarding ports on your router.</li>
+            <li><strong>Tunnels (No Port Forwarding):</strong> Use <strong>Playit.gg</strong> (supports Java TCP + Bedrock UDP) or <strong>MineServe Cloud Pro</strong> (simultaneous Java TCP + Bedrock UDP relays on your custom <span class="mono">*.play.mineserve.app</span> domain). Standard <span class="mono">bore.pub</span> is TCP-only for Java Edition.</li>
+          </ul>
+        </section>
+      </article>
+
+      <aside class="doc-toc" aria-label="Table of Contents">
+        <div class="doc-toc-title">On This Page</div>
+        <nav>
+          <a href="#setup">1. Automatic Setup</a>
+          <a href="#networking">2. Ports &amp; Networking</a>
+          <a href="host-minecraft-server-free.html">Free Hosting Quick Start</a>
+          <a href="../guides.html">All Platform Guides</a>
+        </nav>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div>MineServe (GPL-3.0) · Not affiliated with Mojang or Microsoft.</div>
+        <div style="font-size: 12.5px; margin-top: 4px;">Operated by ZEDCEE LTD (Company No. 16425948) · 50 Princes Street, Ipswich, England, IP1 1RJ · <a href="mailto:devwithzachary@pm.me" class="doc-link">devwithzachary@pm.me</a></div>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../guides.html">Guides</a>
+        <a href="../changelog.html">Changelog</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+
+</html>

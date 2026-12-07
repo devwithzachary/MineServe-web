@@ -1,0 +1,42 @@
+# MineServe
+
+> MineServe is a free, GPL-3.0 open-source Minecraft server manager for Android (rootless), Windows, macOS, Linux, and Docker with a built-in Web Admin panel and zero-config tunnels.
+
+## Quick Start
+
+- **Linux (Desktop GUI + CLI)**: `curl -fsSL https://mineserve.app/install.sh | bash`
+- **Linux (Headless systemd service, WebUI on :8080)**: `curl -fsSL https://mineserve.app/install.sh | bash -s -- --headless`
+- **Docker (multi-arch amd64/arm64)**: `docker run -d --name mineserve -p 8080:8080 -p 8081:8081 -p 25565:25565/tcp -p 25565:25565/udp -p 19132:19132/udp -v mineserve-data:/data ghcr.io/devwithzachary/mineserve:latest`
+- **Windows (x64)**: `winget install DevWithZachary.MineServe` or `.msi` / `.exe` / portable `.zip` from GitHub Releases
+- **macOS (Apple Silicon & Intel)**: `.dmg` or portable `.tar.gz` from GitHub Releases
+- **Android (8.0+, 100% rootless)**: Google Play, F-Droid, Obtainium, or GitHub Releases APK
+
+## Supported Server & Proxy Engines (11)
+
+- PaperMC, PurpurMC, Folia (plugin servers)
+- Fabric, NeoForge, Minecraft Forge (modded servers)
+- Mojang Vanilla (Java Edition)
+- Paper + GeyserMC + Floodgate (Java + Bedrock cross-play)
+- Bedrock Dedicated Server (native on Linux x64 and Windows x64; QEMU on Android arm64)
+- Velocity & BungeeCord (proxy networks)
+
+## Key Features
+
+- Zero-config isolated Adoptium OpenJDK (Java 8, 17, 21, 25) provisioning
+- Modrinth browser and `.mrpack` modpack importer with automatic client-only mod filtering and loader upload validation
+- Built-in UPnP / NAT-PMP router port forwarding, `bore.pub`, `Playit.gg`, and optional MineServe Cloud tunnels
+- Embedded Web Remote Admin (`:8080`) with multi-user RBAC, CSV Audit Log, live SSE console, file editor, and Squaremap live map
+- Cron scheduled tasks, Idle Sleep + Auto-Wake on player ping, crash log analyzer with one-click fixes, Discord webhooks, and WebDAV / Nextcloud backups
+- Free vs Optional Cloud: All local hosting, Web Admin, UPnP/Bore/Playit, and WebDAV backups are free forever (GPL-3.0, zero ads). MineServe Cloud (Plus and Pro) is an optional paid add-on for custom `*.play.mineserve.app` / `*.playms.uk` domains, remote HTTPS Web Admin relays, and encrypted Cloudflare R2 backups.
+
+## Documentation & Guides
+
+- [Home](https://mineserve.app/): Overview, downloads, engine matrix, and FAQ
+- [How to Easily Host a Free Minecraft Server](https://mineserve.app/guides/host-minecraft-server-free.html): Platform-by-platform quick start without port forwarding
+- [MineServe vs Crafty Controller vs Pterodactyl vs Aternos](https://mineserve.app/guides/mineserve-vs-crafty-pterodactyl-aternos.html): Neutral comparison and when to choose each tool
+- [Java + Bedrock Cross-Play Server Guide](https://mineserve.app/guides/java-bedrock-crossplay-server.html): Paper + GeyserMC setup and networking
+- [Android Minecraft Server (No Root) Guide](https://mineserve.app/guides/android-minecraft-server-no-root.html): Rootless PRoot Ubuntu hosting on phones and tablets
+- [Platform Quick Start Guides](https://mineserve.app/guides.html): APT/RPM repos, CLI flags, Docker Compose, and firewall rules
+- [Release Changelog](https://mineserve.app/changelog.html): Full release history (current: v2.0.0)
+- [Extended Reference for AI Agents](https://mineserve.app/llms-full.txt): Complete engine table, CLI flags, RBAC roles, and technical specs
+- [GitHub Repository](https://github.com/devwithzachary/MineServe): Source code, issue tracker, and releases

@@ -4,20 +4,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MineServe - Open-Source Minecraft Server Studio (Android, Desktop &amp; WebUI)</title>
+  <title>MineServe - Free Open-Source Minecraft Server Hosting App (Android, PC, Mac, Linux &amp; Docker)</title>
   <meta name="description"
-    content="MineServe is a free, GPL-3.0 open-source Minecraft server studio across Android (100% rootless), Linux, Windows, macOS, and Headless WebUI (:8080)." />
+    content="Free, GPL-3.0 open-source Minecraft server hosting studio across Android (100% rootless), Windows, macOS, Linux, and Docker (:8080 WebUI) with Java + Bedrock cross-play and built-in tunnels." />
+  <link rel="canonical" href="https://mineserve.app/" />
 
   <!-- OpenGraph / Social Card -->
-  <meta property="og:title" content="MineServe - Open-Source Minecraft Server Studio" />
+  <meta property="og:site_name" content="MineServe" />
+  <meta property="og:title" content="MineServe - Free Open-Source Minecraft Server Hosting App" />
   <meta property="og:description"
     content="Host Paper, Purpur, Folia, Fabric, Forge, NeoForge, Vanilla, Bedrock, and Proxy servers on rootless Android, Desktop, and Headless WebUI." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://mineserve.app" />
+  <meta property="og:url" content="https://mineserve.app/" />
   <meta property="og:image" content="https://mineserve.app/assets/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MineServe - Free Open-Source Minecraft Server Hosting App" />
+  <meta name="twitter:description"
+    content="Run Paper, Vanilla, Fabric, Forge, NeoForge, and Java + Bedrock cross-play servers on Android, Windows, macOS, Linux, and Docker." />
   <meta name="twitter:image" content="https://mineserve.app/assets/og-cover.png" />
 
   <!-- Favicon & App Icons -->
@@ -49,6 +54,102 @@
       } catch (_) {}
     })();
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "MineServe",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Android, Linux, Windows, macOS",
+        "softwareVersion": "2.0.0",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "url": "https://mineserve.app/",
+        "downloadUrl": "https://github.com/devwithzachary/MineServe/releases/latest",
+        "screenshot": "https://mineserve.app/assets/screenshots/desktop.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free, GPL-3.0 open-source Minecraft server manager for Android (rootless), Windows, macOS, Linux, and Docker with built-in Web Admin (:8080), automatic Java provisioning, and zero-config tunnels."
+      },
+      {
+        "@type": "Organization",
+        "name": "MineServe",
+        "url": "https://mineserve.app/",
+        "logo": "https://mineserve.app/assets/logo.png",
+        "sameAs": [
+          "https://github.com/devwithzachary/MineServe",
+          "https://play.google.com/store/apps/details?id=com.devwithzachary.mineserve",
+          "https://f-droid.org/packages/com.devwithzachary.mineserve/"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does MineServe require root access on Android?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. On Android, MineServe runs an isolated Ubuntu rootfs inside PRoot completely in userspace, so your phone or tablet never needs to be rooted."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Desktop and Headless WebUI (:8080) work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On Linux, Windows, and macOS, MineServe runs natively without PRoot or container overhead. On Linux you can install with one command (curl -fsSL https://mineserve.app/install.sh | bash) and run either the Compose Desktop GUI or the headless daemon (mineserve --headless) controlled from any browser on port 8080."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is MineServe free? Do I need MineServe Cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, the Android app, Desktop Studio, and Headless WebUI are 100% free, ad-free, and GPL-3.0 open source. All local hosting, Multi-User Web Admin, UPnP/Bore/Playit networking, and WebDAV backups are free. MineServe Cloud is strictly optional for vanity *.play.mineserve.app / *.playms.uk addresses and Cloudflare R2 backups."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much RAM does my device need?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At least 4 GB of RAM is recommended for Vanilla or Paper servers with a few friends, and 6 GB to 8 GB+ for larger modded Fabric, NeoForge, or Forge worlds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I import an existing server, world, or Modrinth .mrpack modpack?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can import a complete existing server .zip archive or a Modrinth .mrpack modpack directly during server creation (with automatic client-only mod filtering so client mods never crash your server), or import .zip and .mcworld saves in the World tab."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I host a Minecraft server without port forwarding?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MineServe includes built-in bore.pub and Playit.gg public tunnels, plus automatic UPnP and NAT-PMP router port forwarding and optional MineServe Cloud vanity addresses, so friends can join over the internet without manual router configuration."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Java and Bedrock players play together on MineServe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Choose Paper + Geyser (Cross-Play) during server creation and MineServe automatically sets up PaperMC, GeyserMC, and Floodgate so PC Java players and console, mobile, or Windows Bedrock players can join the same server."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
@@ -73,6 +174,7 @@
         <a href="#cloud">Cloud</a>
         <a href="#hosting">Hosting</a>
         <a href="guides.html">Guides</a>
+        <a href="guides/mineserve-vs-crafty-pterodactyl-aternos.html">Comparisons</a>
         <a href="changelog.html">Changelog</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -1075,6 +1177,20 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
             </button>
             <div class="faq-a">Yes. You can import a complete existing server <span class="mono">.zip</span> archive or a Modrinth <span class="mono">.mrpack</span> modpack directly during server creation (with automatic client-only mod filtering so client mods never crash your server), or import <span class="mono">.zip</span> and <span class="mono">.mcworld</span> saves in the World tab.</div>
           </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>How do I host a Minecraft server without port forwarding?</span>
+              <span class="mono">+</span>
+            </button>
+            <div class="faq-a">MineServe includes built-in <span class="mono">bore.pub</span> and <span class="mono">Playit.gg</span> public tunnels, plus automatic UPnP and NAT-PMP router port forwarding and optional MineServe Cloud vanity addresses, so friends can join over the internet without manual router configuration.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>Can Java and Bedrock players play together on MineServe?</span>
+              <span class="mono">+</span>
+            </button>
+            <div class="faq-a">Yes. Choose <strong>Paper + Geyser (Cross-Play)</strong> during server creation and MineServe automatically sets up PaperMC, GeyserMC, and Floodgate so PC Java players and console, mobile, or Windows Bedrock players can join the same server.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1088,6 +1204,7 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
       </div>
       <div class="footer-links">
         <a href="guides.html">Guides</a>
+        <a href="guides/mineserve-vs-crafty-pterodactyl-aternos.html">Comparisons</a>
         <a href="changelog.html">Changelog</a>
         <a href="https://github.com/devwithzachary/MineServe" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://cloud.mineserve.app" target="_blank" rel="noopener noreferrer">MineServe Cloud</a>

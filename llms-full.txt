@@ -1,0 +1,90 @@
+# MineServe - Extended Technical & Product Reference
+
+> MineServe is a free, GPL-3.0 open-source Minecraft server manager for Android (rootless), Windows, macOS, Linux, and Docker with a built-in Web Admin panel and zero-config tunnels.
+
+Current Version: v2.0.0
+License: GNU General Public License v3.0 (GPL-3.0), zero ads, no tracking, no spam.
+Website: https://mineserve.app
+GitHub: https://github.com/devwithzachary/MineServe
+
+---
+
+## 1. Platform Support & Runtime Architecture
+
+| Platform | Runtime Method | Packages / Distribution | Notes |
+| :--- | :--- | :--- | :--- |
+| Android (8.0+) | Rootless PRoot Ubuntu + JNI PTY | Google Play, F-Droid, GitHub APK, Obtainium | Zero root required; battery & thermal safeguards |
+| Linux (`amd64`, `arm64`) | Native `ProcessBuilder` | `install.sh`, `.deb` (APT), `.rpm` (DNF), `.AppImage`, `.pkg.tar.zst` (AUR), `.tar.gz` | Desktop GUI + `--headless` systemd daemon |
+| Windows (`x64`) | Native `ProcessBuilder` | `.msi`, `.exe`, portable `.zip`, Winget (`DevWithZachary.MineServe`) | Desktop GUI, system tray, `--headless` |
+| macOS (`arm64`, `x64`) | Native `ProcessBuilder` | `.dmg`, portable `.tar.gz` | Desktop GUI, menu bar, `launchd` `.plist`, `--headless` |
+| Docker (`amd64`, `arm64`) | Headless container | `ghcr.io/devwithzachary/mineserve:latest` | Web Admin on `:8080`, Squaremap on `:8081` |
+
+---
+
+## 2. Supported Server & Proxy Engines (11)
+
+| Engine | Edition | Use Case |
+| :--- | :--- | :--- |
+| PaperMC | Java | High-performance Bukkit/Spigot/Paper plugin servers |
+| PurpurMC | Java | Paper fork with extra gameplay and performance customization |
+| Folia | Java | Regionized multithreading server software for higher player counts |
+| Fabric | Java | Lightweight modern modding platform |
+| NeoForge | Java | Modern community modding platform (1.20.1+) |
+| Minecraft Forge | Java | Classic and modern modded servers (1.1 to 1.21+) |
+| Mojang Vanilla | Java | Official unmodified Java Edition server (1.0 to 1.21+) |
+| Paper + GeyserMC + Floodgate | Cross-Play | Lets Java and Bedrock (PC, iOS, Android, Xbox, PS, Switch) play together |
+| Bedrock Dedicated Server | Bedrock | Official Mojang C++ Bedrock server (Linux x64, Windows x64, Android via QEMU) |
+| Velocity | Proxy | Modern high-performance Java proxy linking multiple backend servers |
+| BungeeCord | Proxy | Classic proxy software for multi-server Java networks |
+
+Java Runtimes: Isolated Adoptium Temurin OpenJDK 8, 17, 21, and 25 are downloaded and selected automatically per Minecraft version, with manual override and local `.jar` / `.tar.gz` import support.
+
+---
+
+## 3. Networking & Multiplayer Access
+
+1. **LAN**: Automatic local IP detection with copyable `IP:Port` and QR code / Bedrock join link in the Share Server dialog.
+2. **Router Port Forwarding (UPnP / NAT-PMP)**: One-click or auto-on-boot port mapping with TCP, UDP, or Both protocol selection.
+3. **Built-in Free Tunnels (No Port Forwarding Required)**:
+   - `bore.pub`: Built-in TCP tunnel for CGNAT, mobile data, or restricted routers.
+   - `Playit.gg`: Built-in tunnel supporting Java TCP and Bedrock UDP.
+   - Custom Bore server endpoint support.
+4. **MineServe Cloud (Optional Paid Add-On)**:
+   - **MineServe Plus**: Custom `*.play.mineserve.app` / `*.playms.uk` TCP addresses, remote HTTPS Web Admin panel (`*.panel.mineserve.app`), and encrypted Cloudflare R2 backups.
+   - **MineServe Pro**: Additional servers/storage plus simultaneous Java TCP + Bedrock UDP relay support for Bedrock Dedicated Server and Paper + GeyserMC cross-play.
+
+---
+
+## 4. Web Remote Admin (`:8080`) & CLI Reference
+
+### Web Remote Admin Features
+- Live ANSI/SSE console streaming, command history, Tab auto-complete, and custom console macros
+- Role-Based Access Control (RBAC): Owner, Admin, Moderator, Viewer
+- Searchable Audit Log with RFC-4180 CSV export and per-IP/per-username brute-force lockout
+- Browser file manager with drag-and-drop upload, `.zip` extraction, and syntax-highlighted code editor
+- Modrinth search/install, upload validation (warns on mismatched loader or client-only mods), `.mrpack` import with client-only mod filtering
+- Performance telemetry charts (CPU, Memory, TPS/MSPT), crash log analyzer with one-click fixes, chunk pre-generation, `.mca` chunk pruner, and embedded Squaremap live web map viewer
+
+### Desktop & Headless CLI Flags
+
+```text
+Usage: mineserve [options]
+  --headless                 Run without the Desktop GUI (Web Remote Admin + CLI daemon mode)
+  --gui                      Force Desktop GUI launch even when Persistent Headless Mode is enabled
+  --verbose, -v              Stream live Minecraft server console output directly to stdout
+  --port <port>              Set the Web Remote Admin HTTP port (default: 8080)
+  --bind <address>           Set the Web Remote Admin bind address (default: 0.0.0.0)
+  --data-dir <path>          Set the MineServe data directory
+  --reset-admin [password]   Reset the OWNER 'admin' account password (generates one if omitted)
+  --reset-password <user>    Reset the password for a specific Web Admin username
+  --print-service            Output a ready-to-use systemd / launchd / startup service template
+```
+
+---
+
+## 5. Neutral Comparison: When to Choose MineServe vs Alternatives
+
+- **Choose MineServe** when you want an all-in-one, free, open-source app that runs locally on Desktop (Windows, macOS, Linux), headless Docker/Linux, or rootless Android with automatic Java management, built-in `bore.pub`/`Playit.gg` tunnels, and a modern WebUI without setting up databases or reverse proxies.
+- **Choose Crafty Controller** when you specifically want a Python-based self-hosted web panel on Linux/Docker/Windows and already handle your own port forwarding or external reverse proxy.
+- **Choose Pterodactyl / Pelican** when you are running a multi-tenant game hosting business or large VPS cluster and need isolated Docker containers per server with Nginx, MariaDB, Redis, and Wings.
+- **Choose Aternos** when you have zero local hardware (no PC, Mac, Linux machine, or Android device to leave on) and do not mind waiting in queues, strict RAM limits, and web ads.
