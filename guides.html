@@ -38,7 +38,7 @@
       <a href="index.html" class="brand">
         <img src="assets/logo.svg" data-fallback-src="assets/logo.png" alt="MineServe Logo" width="34" height="34">
         <span>MineServe</span>
-        <span class="version-pill">v1.9.1</span>
+        <span class="version-pill">v2.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html#features">Features</a>
@@ -65,7 +65,7 @@
       <article class="doc-article">
         <div class="doc-header">
           <h1>Quick Start Guides</h1>
-          <div class="doc-meta">MineServe · Android, Linux, macOS (Beta), Windows (Beta) &amp; Docker · <a href="https://github.com/devwithzachary/MineServe/blob/main/USER_GUIDE.md" target="_blank" rel="noopener noreferrer" class="doc-link">Full USER_GUIDE.md on GitHub</a></div>
+          <div class="doc-meta">MineServe · Android, Linux, macOS, Windows &amp; Docker · <a href="https://github.com/devwithzachary/MineServe/blob/main/USER_GUIDE.md" target="_blank" rel="noopener noreferrer" class="doc-link">Full USER_GUIDE.md on GitHub</a></div>
         </div>
 
         <section id="android" class="doc-section">
@@ -104,10 +104,10 @@ mineserve --reset-admin</pre>
         </section>
 
         <section id="macos" class="doc-section">
-          <h2>3. macOS Beta (Apple Silicon &amp; Intel)</h2>
+          <h2>3. macOS (Apple Silicon &amp; Intel)</h2>
           <ul>
             <li>Download <span class="mono">MineServe-&lt;ver&gt;-macos-arm64.dmg</span> (Apple Silicon) or <span class="mono">MineServe-&lt;ver&gt;-macos-x64.dmg</span> (Intel) from GitHub Releases and drag <strong>MineServe.app</strong> to <span class="mono">/Applications</span>.</li>
-            <li><strong>Gatekeeper (Beta):</strong> Official Apple Developer ID notarization arrives in <span class="mono">v2.0.0</span>. Until then, allow the app in <strong>System Settings -&gt; Privacy &amp; Security -&gt; Open Anyway</strong> or run:</li>
+            <li><strong>Gatekeeper:</strong> Open-source <span class="mono">.dmg</span> builds are currently unsigned. Allow the app in <strong>System Settings -&gt; Privacy &amp; Security -&gt; Open Anyway</strong> or run:</li>
           </ul>
           <pre class="doc-code-block">xattr -dr com.apple.quarantine /Applications/MineServe.app
 /Applications/MineServe.app/Contents/MacOS/MineServe --headless</pre>
@@ -117,11 +117,11 @@ mineserve --reset-admin</pre>
         </section>
 
         <section id="windows" class="doc-section">
-          <h2>4. Windows Beta (x64)</h2>
+          <h2>4. Windows (x64)</h2>
           <ul>
             <li>Install via <span class="mono">MineServe-&lt;ver&gt;-windows-x64.msi</span> (recommended), <span class="mono">.exe</span>, or extract the portable <span class="mono">.zip</span> and run <span class="mono">bin\mineserve.bat</span> (pass <span class="mono">--headless</span> for WebUI-only mode).</li>
             <li>Install via Winget: <span class="mono">winget install DevWithZachary.MineServe</span>.</li>
-            <li><strong>SmartScreen (Beta):</strong> Official SignPath Foundation code signing arrives in <span class="mono">v2.0.0</span>. Click <strong>More info -&gt; Run anyway</strong> if prompted.</li>
+            <li><strong>SmartScreen:</strong> Open-source Windows installers are currently unsigned. Click <strong>More info -&gt; Run anyway</strong> if prompted.</li>
           </ul>
         </section>
 
@@ -217,8 +217,8 @@ docker logs mineserve | head -n 40</pre>
         <nav>
           <a href="#android">1. Rootless Android</a>
           <a href="#linux-desktop">2. Linux &amp; APT/RPM</a>
-          <a href="#macos">3. macOS Beta</a>
-          <a href="#windows">4. Windows Beta</a>
+          <a href="#macos">3. macOS</a>
+          <a href="#windows">4. Windows</a>
           <a href="#docker">5. Docker</a>
           <a href="#tunnels">6. Tunnels &amp; Backups</a>
           <a href="#crossplay">7. Java + Bedrock Cross-Play</a>

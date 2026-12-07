@@ -58,7 +58,7 @@
       <a href="#" class="brand">
         <img src="assets/logo.svg" data-fallback-src="assets/logo.png" alt="MineServe Logo" width="34" height="34" />
         <span>MineServe</span>
-        <span class="version-pill">v1.9.1</span>
+        <span class="version-pill">v2.0.0</span>
       </a>
 
       <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">
@@ -97,7 +97,7 @@
         <div>
           <div class="hero-eyebrow">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>GPL-3.0 Open Source · v1.9.1 · Android, Desktop &amp; Homelab WebUI</span>
+            <span>GPL-3.0 Open Source · v2.0.0 · Android, Desktop &amp; Homelab WebUI</span>
           </div>
           <h1>
             The Free, Open-Source <span class="hero-accent">Minecraft Server Studio.</span>
@@ -167,7 +167,7 @@
           </div>
           <div class="terminal-lines">
             <div class="t-dim">$ curl -fsSL https://mineserve.app/install.sh | bash</div>
-            <div class="t-ok">[MineServe] Installed v1.9.1 (Desktop Studio + Headless :8080)</div>
+            <div class="t-ok">[MineServe] Installed v2.0.0 (Desktop Studio + Headless :8080)</div>
             <div class="t-cyan">[Runtime] Provisioned isolated OpenJDK 21.0.5 LTS (64-bit)</div>
             <div>[14:22:01 INFO]: Starting minecraft server version 1.21.4 (Paper)</div>
             <div>[14:22:03 INFO]: Preparing level "world" (Done in 2.14s!)</div>
@@ -492,7 +492,7 @@ sudo dnf install mineserve</div>
           <div class="linux-install-card">
             <div class="linux-install-head">
               <div>
-                <h3>MineServe Desktop for Windows <span class="badge-tag badge-tag--warning">BETA</span></h3>
+                <h3>MineServe Desktop for Windows</h3>
                 <p>Native Compose Desktop Studio and <span class="mono">--headless</span> WebUI on Windows 10 &amp; Windows 11 (<span class="mono">x64</span>) with automatic OpenJDK 8-25 management and Defender firewall checks.</p>
               </div>
               <a href="https://github.com/devwithzachary/MineServe/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-asset-match="-windows-x64\.msi$" data-allow-prerelease="true">Download .msi Installer</a>
@@ -520,7 +520,7 @@ sudo dnf install mineserve</div>
             </div>
 
             <div class="beta-callout">
-              <strong>Beta SmartScreen Notice:</strong> Windows Beta installers are unsigned until official SignPath Foundation CI signing is enabled in <span class="mono">v2.0.0</span>. If Windows Defender SmartScreen prompts, click <strong>More info -&gt; Run anyway</strong>.
+              <strong>SmartScreen Notice:</strong> Open-source Windows installers are currently unsigned. If Windows Defender SmartScreen prompts, click <strong>More info -&gt; Run anyway</strong>.
             </div>
           </div>
 
@@ -560,7 +560,7 @@ sudo dnf install mineserve</div>
           <div class="linux-install-card">
             <div class="linux-install-head">
               <div>
-                <h3>MineServe Desktop for macOS <span class="badge-tag badge-tag--warning">BETA</span></h3>
+                <h3>MineServe Desktop for macOS</h3>
                 <p>Native Compose Desktop Studio and <span class="mono">--headless</span> WebUI on Apple Silicon (<span class="mono">arm64</span>) and Intel (<span class="mono">x64</span>) Macs.</p>
               </div>
               <div class="download-card-actions" style="margin-top:0;">
@@ -591,7 +591,7 @@ sudo dnf install mineserve</div>
             </div>
 
             <div class="beta-callout">
-              <strong>Beta Signing &amp; Bedrock Notes:</strong> Official Apple Developer ID notarization and Homebrew Cask distribution are scheduled for <span class="mono">v2.0.0</span>. For Bedrock players on macOS, choose <strong>Bedrock (Geyser)</strong> (Paper + GeyserMC) because Mojang does not publish a native macOS Bedrock Dedicated binary.
+              <strong>Gatekeeper &amp; Bedrock Notes:</strong> Open-source macOS <span class="mono">.dmg</span> builds are currently unsigned (allow via <strong>System Settings -&gt; Privacy &amp; Security -&gt; Open Anyway</strong>). For Bedrock players on macOS, choose <strong>Bedrock (Geyser)</strong> (Paper + GeyserMC) because Mojang does not publish a native macOS Bedrock Dedicated binary.
             </div>
           </div>
 
@@ -863,7 +863,7 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
                 <li><strong>Up to 3 Custom Vanity Addresses</strong></li>
                 <li><strong>Short Vanity Domain</strong> (<span class="mono">name.playms.uk</span>) or Bring Your Own Domain (CNAME / SRV)</li>
                 <li><strong>50 GB Encrypted Cloudflare R2</strong> cloud backup storage</li>
-                <li>Simultaneous Java TCP + Bedrock UDP tunnel relays (Bedrock UDP coming in v2.0.0)</li>
+                <li>Simultaneous Java TCP + Bedrock UDP tunnel relays</li>
               </ul>
             </div>
             <a href="https://cloud.mineserve.app" target="_blank" rel="noopener noreferrer" class="btn btn-tertiary">Start MineServe Pro</a>

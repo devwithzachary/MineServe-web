@@ -38,7 +38,7 @@
       <a href="index.html" class="brand">
         <img src="assets/logo.svg" data-fallback-src="assets/logo.png" alt="MineServe Logo" width="34" height="34">
         <span>MineServe</span>
-        <span class="version-pill">v1.9.1</span>
+        <span class="version-pill">v2.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html#features">Features</a>
@@ -67,6 +67,36 @@
           <h1>Release Changelog</h1>
           <div class="doc-meta">Synced with MineServe-App · GPL-3.0</div>
         </div>
+
+        <section id="v2-0-0" class="doc-section">
+          <h2>v2.0.0 (2026-12-07)</h2>
+          <h3>What's New</h3>
+          <ul>
+            <li>Promoted macOS and Windows desktop builds from beta to stable releases alongside Android, Linux, Docker, and the web admin panel.</li>
+            <li>Added persistent Headless Mode in desktop and web admin settings, live switching from desktop to headless without stopping running servers, a <code>--gui</code> override alongside <code>--headless</code>, and copyable background service setups for Linux, macOS, and Windows.</li>
+            <li>Added pre-flight port conflict checks before starting a server across Android, desktop, and the web admin panel, offering a quick port change when a port is already in use.</li>
+            <li>Added Bedrock Dedicated Server and Paper + Geyser UDP relay support for MineServe Cloud Pro with simultaneous Java TCP and Bedrock UDP tunneling, plus dual Java and Bedrock ports in the Share Server dialog.</li>
+            <li>Added claimed MineServe Cloud domain management, including listing, releasing, and clearing claimed subdomains from account settings.</li>
+            <li>Added upload validation for mods, plugins, and modpacks across Android, desktop, and the web admin panel to warn on mismatched server loaders, client-only mods, resource or shader packs, and datapacks.</li>
+            <li>Added full cloud backup restore, download, and delete controls, all five scheduled task frequency modes, backup retention settings, and router port forwarding protocol selection on desktop and the web admin panel.</li>
+            <li>Added player skin avatars in the Players tab and player action dialog, plus user password updates and access controls in web admin Users &amp; Audit.</li>
+          </ul>
+          <h3>What's Changed</h3>
+          <ul>
+            <li>Updated the MineServe app icon to the Obsidian server-block mark across Android, desktop, the web admin panel, installers, and packaging, including Android monochrome and notification icons.</li>
+            <li>Rendered formatted Markdown and HTML descriptions with clickable links in Modrinth project details on desktop.</li>
+            <li>Unified desktop text inputs to match button heights and improved compact window layout alignment across modals, dialogs, and server tabs.</li>
+            <li>Used native Linux desktop file and folder pickers instead of fallback dialogs when browsing for archives or folders.</li>
+            <li>Disabled native Bedrock Dedicated Server creation on macOS hosts where no macOS server binary is published, with guidance to use Paper + Geyser cross-play.</li>
+          </ul>
+          <h3>What's Fixed</h3>
+          <ul>
+            <li>Fixed tunnel error reporting to show detailed relay failure messages with one-click copy support across Android, desktop, and the web admin panel.</li>
+            <li>Fixed Bedrock server sharing showing unsupported non-Cloud tunnel options when a Bedrock server uses a tunnel provider that cannot relay UDP traffic.</li>
+            <li>Fixed the World Import &amp; Export and Chunk Pruner sections disappearing on the desktop World &amp; Map tab.</li>
+            <li>Fixed the web admin login form clearing the password field without signing in, desktop LAN IP detection picking virtual adapter addresses, and Modrinth plugin searches on Paper + Geyser servers.</li>
+          </ul>
+        </section>
 
         <section id="v1-9-1" class="doc-section">
           <h2>v1.9.1 (2026-12-03)</h2>
@@ -309,6 +339,8 @@
       <aside class="doc-toc" aria-label="Table of Contents">
         <div class="doc-toc-title">Releases</div>
         <nav>
+          <a href="#v2-0-0">v2.0.0</a>
+          <a href="#v1-9-1">v1.9.1</a>
           <a href="#v1-9-0">v1.9.0</a>
           <a href="#v1-8-1">v1.8.1</a>
           <a href="#v1-8-0">v1.8.0</a>
