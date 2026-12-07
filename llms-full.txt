@@ -17,7 +17,7 @@ GitHub: https://github.com/devwithzachary/MineServe
 | Linux (`amd64`, `arm64`) | Native `ProcessBuilder` | `install.sh`, `.deb` (APT), `.rpm` (DNF), `.AppImage`, `.pkg.tar.zst` (AUR), `.tar.gz` | Desktop GUI + `--headless` systemd daemon |
 | Windows (`x64`) | Native `ProcessBuilder` | `.msi`, `.exe`, portable `.zip`, Winget (`DevWithZachary.MineServe`) | Desktop GUI, system tray, `--headless` |
 | macOS (`arm64`, `x64`) | Native `ProcessBuilder` | `.dmg`, portable `.tar.gz` | Desktop GUI, menu bar, `launchd` `.plist`, `--headless` |
-| Docker (`amd64`, `arm64`) | Headless container | `ghcr.io/devwithzachary/mineserve:latest` | Web Admin (default port 8080), Squaremap (default port 8081) |
+| Docker (`amd64`, `arm64`) | Web-Only Mode container | `ghcr.io/devwithzachary/mineserve:latest` | Web Admin (default port 8080), Squaremap (default port 8081) |
 
 ---
 
@@ -65,12 +65,12 @@ Java Runtimes: Isolated Adoptium Temurin OpenJDK 8, 17, 21, and 25 are downloade
 - Modrinth search/install, upload validation (warns on mismatched loader or client-only mods), `.mrpack` import with client-only mod filtering
 - Performance telemetry charts (CPU, Memory, TPS/MSPT), crash log analyzer with one-click fixes, chunk pre-generation, `.mca` chunk pruner, and embedded Squaremap live web map viewer
 
-### Desktop & Headless CLI Flags
+### Desktop & Web-Only Mode CLI Flags
 
 ```text
 Usage: mineserve [options]
-  --headless                 Run without the Desktop GUI (Web Remote Admin + CLI daemon mode)
-  --gui                      Force Desktop GUI launch even when Persistent Headless Mode is enabled
+  --headless                 Run in Web-Only Mode (Web Admin panel only, no desktop window)
+  --gui                      Force Desktop GUI launch even when persistent Web-Only Mode is enabled
   --verbose, -v              Stream live Minecraft server console output directly to stdout
   --port <port>              Set the Web Remote Admin HTTP port (default: 8080)
   --bind <address>           Set the Web Remote Admin bind address (default: 0.0.0.0)

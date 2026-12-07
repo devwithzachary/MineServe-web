@@ -140,7 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   selectDownloadTab(activeOs.tab);
 
-  // Interactive 28px-radius Screenshot Switcher (Desktop, Android, Headless WebUI)
+  // Interactive 28px-radius Screenshot Switcher (Desktop, Android, Web-Only Mode)
   const platformTabs = document.querySelectorAll("[data-platform]");
   const stageImg = document.getElementById("showcase-img");
   const stageFallback = document.getElementById("showcase-fallback");
@@ -170,10 +170,10 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     webui: {
       src: "assets/screenshots/webui.png",
-      alt: "MineServe Headless WebUI",
+      alt: "MineServe Web-Only Mode",
       caption: "Web Remote Admin: 1:1 Material Design 3 browser panel with RBAC, live SSE logs, and file editor.",
-      slotTitle: "Headless WebUI Screenshot Slot",
-      slotDesc: "Drop a real Headless WebUI browser screenshot into this slot to display it automatically.",
+      slotTitle: "Web-Only Mode Screenshot Slot",
+      slotDesc: "Drop a real Web-Only Mode browser screenshot into this slot to display it automatically.",
       slotPath: "assets/screenshots/webui.png"
     }
   };
