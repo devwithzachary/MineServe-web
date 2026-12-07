@@ -1,0 +1,191 @@
+/* MineServe Hosting Early Access Waitlist (Material Design 3 tokens only, zero raw hex literals) */
+
+.hosting-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 960px) {
+  .hosting-tiers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .hosting-tiers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hosting-tier-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  border: 0;
+  border-radius: var(--md-sys-shape-large);
+  padding: 20px;
+  cursor: pointer;
+  font-family: var(--md-sys-typescale-font-sans);
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.hosting-tier-card:hover {
+  background: var(--md-sys-color-surface-container-high);
+  transform: translateY(-2px);
+}
+
+.hosting-tier-card.is-selected {
+  background: var(--md-sys-color-surface-container-high);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}
+
+.hosting-tier-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.hosting-tier-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.hosting-tier-price {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--md-sys-color-primary);
+  margin-bottom: 8px;
+}
+
+.hosting-tier-price span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.hosting-tier-specs {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.waitlist-panel {
+  background: var(--md-sys-color-surface-container);
+  border-radius: var(--md-sys-shape-extra-large);
+  padding: 28px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.waitlist-panel-head {
+  margin-bottom: 18px;
+}
+
+.waitlist-panel-head h3 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+}
+
+.waitlist-panel-head p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.waitlist-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .waitlist-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.waitlist-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.waitlist-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.waitlist-field input,
+.waitlist-field select {
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-medium);
+  padding: 11px 13px;
+  font-family: var(--md-sys-typescale-font-sans);
+  font-size: 14px;
+}
+
+.waitlist-field input:focus,
+.waitlist-field select:focus {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -1px;
+}
+
+.waitlist-consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 16px 0 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.waitlist-consent-row input[type="checkbox"] {
+  margin-top: 3px;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--md-sys-color-primary);
+  flex-shrink: 0;
+}
+
+.waitlist-consent-row a {
+  color: var(--md-sys-color-primary);
+  text-decoration: underline;
+}
+
+.waitlist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.waitlist-feedback {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--md-sys-shape-medium);
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.waitlist-feedback.is-error {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
