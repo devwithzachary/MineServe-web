@@ -94,7 +94,7 @@
             "name": "Does MineServe require root access on Android?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. On Android, MineServe runs an isolated Ubuntu rootfs inside PRoot completely in userspace, so your phone or tablet never needs to be rooted."
+              "text": "No. On Android, MineServe runs inside an isolated sandbox in user space, so your phone or tablet never needs to be rooted."
             }
           },
           {
@@ -102,7 +102,7 @@
             "name": "How do Desktop and Web-Only Mode work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "On Linux, Windows, and macOS, MineServe runs natively without PRoot or container overhead. On Linux you can install with one command (curl -fsSL https://mineserve.app/install.sh | bash) and run either the Compose Desktop GUI or Web-Only Mode (mineserve --headless) controlled from any browser on port 8080."
+              "text": "On Linux, Windows, and macOS, MineServe runs natively with no container overhead. On Linux you can install with one command (curl -fsSL https://mineserve.app/install.sh | bash) and run either the Desktop app or Web-Only Mode (mineserve --headless) controlled from any browser on port 8080."
             }
           },
           {
@@ -110,7 +110,7 @@
             "name": "Is MineServe free? Do I need MineServe Cloud?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, the Android app, Desktop Studio, and Web-Only Mode are 100% free, ad-free, and GPL-3.0 open source. All local hosting, Multi-User Web Admin, UPnP/Bore/Playit networking, and WebDAV backups are free. MineServe Cloud is strictly optional for vanity *.play.mineserve.app / *.playms.uk addresses and Cloudflare R2 backups."
+              "text": "Yes, the Android app, Desktop app, and Web-Only Mode are 100% free, ad-free, and GPL-3.0 open source. All local hosting, Multi-User Web Admin, UPnP/Bore/Playit networking, and WebDAV backups are free. MineServe Cloud is strictly optional for custom *.play.mineserve.app / *.playms.uk addresses and encrypted cloud backups."
             }
           },
           {
@@ -196,10 +196,10 @@
         <div>
           <div class="hero-eyebrow">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>GPL-3.0 Open Source · v2.0.0 · Android, Desktop &amp; Homelab WebUI</span>
+            <span>GPL-3.0 Open Source · v2.0.0 · Android, Windows, macOS, Linux &amp; Docker</span>
           </div>
           <h1>
-            The Free, Open-Source <span class="hero-accent">Minecraft Server Studio.</span>
+            The Free, Open-Source <span class="hero-accent">Minecraft Server Manager.</span>
           </h1>
           <p class="hero-lead">
             Run Paper, Purpur, Folia, Fabric, Forge, NeoForge, Vanilla, Bedrock, and Proxy servers anywhere:
@@ -247,11 +247,11 @@
             </div>
             <div class="stat-box">
               <div class="stat-value">5 Platforms</div>
-              <div class="stat-label">Android, Linux, Win, macOS &amp; WebUI</div>
+              <div class="stat-label">Android, Windows, macOS, Linux &amp; Docker</div>
             </div>
             <div class="stat-box">
               <div class="stat-value">Java 8 - 25</div>
-              <div class="stat-label">Isolated Multi-Version Runtimes</div>
+              <div class="stat-label">Automatic Java Setup</div>
             </div>
           </div>
         </div>
@@ -271,7 +271,7 @@
             <div>[14:22:01 INFO]: Starting minecraft server version 1.21.4 (Paper)</div>
             <div>[14:22:03 INFO]: Preparing level "world" (Done in 2.14s!)</div>
             <div class="t-ok">[Network] Public Tunnel Active -> survival.play.mineserve.app</div>
-            <div class="t-cyan">[WebAdmin] Multi-User RBAC + Live SSE -> http://192.168.1.42:8080</div>
+            <div class="t-cyan">[WebAdmin] Browser Panel Ready -> http://192.168.1.42:8080</div>
             <div class="t-ok">[Backup] Off-device snapshot synced (world-2026-11-26.zip · 148 MB)</div>
           </div>
         </div>
@@ -282,32 +282,26 @@
     <section id="screenshots" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Unified Obsidian Workspace</span>
-          <h2>One Studio Across Desktop, Android &amp; Browser</h2>
-          <p>Explore the shared Material Design 3 workspace across Desktop, Android, and Web-Only Mode.</p>
+          <span class="section-tag">Screenshots</span>
+          <h2>One App Across Desktop, Android &amp; Browser</h2>
+          <p>Manage your servers with the same clean interface on Desktop, Android, or any web browser.</p>
         </div>
 
         <div class="showcase-frame">
           <div class="showcase-header">
             <div class="m3-segmented-row" role="tablist" aria-label="Platform screenshots">
-              <button type="button" class="m3-segmented-btn" data-platform="desktop" role="tab" aria-selected="false">Desktop</button>
-              <button type="button" class="m3-segmented-btn active" data-platform="android" role="tab" aria-selected="true">Android</button>
+              <button type="button" class="m3-segmented-btn active" data-platform="desktop" role="tab" aria-selected="true">Desktop</button>
+              <button type="button" class="m3-segmented-btn" data-platform="android" role="tab" aria-selected="false">Android</button>
               <button type="button" class="m3-segmented-btn" data-platform="webui" role="tab" aria-selected="false">Web-Only Mode</button>
             </div>
-            <p id="showcase-caption" class="showcase-caption">Rootless Android Studio: manage Paper, Modded, Bedrock, and Proxy instances on-device.</p>
+            <p id="showcase-caption" class="showcase-caption">Desktop app for Windows, macOS, and Linux with live console, performance charts, and one-click server controls.</p>
           </div>
 
-          <div id="showcase-android-subtabs" class="showcase-subtabs" aria-label="Android screens">
-            <button type="button" class="showcase-subchip active" data-src="assets/screenshots/dashboard.png" data-alt="MineServe Android Dashboard">Dashboard</button>
-            <button type="button" class="showcase-subchip" data-src="assets/screenshots/console.png" data-alt="MineServe Android PTY Console">Console</button>
-            <button type="button" class="showcase-subchip" data-src="assets/screenshots/server_detail.png" data-alt="MineServe Android Telemetry">Performance</button>
-            <button type="button" class="showcase-subchip" data-src="assets/screenshots/plugins_search.png" data-alt="MineServe Modrinth Marketplace">Modrinth</button>
-            <button type="button" class="showcase-subchip" data-src="assets/screenshots/settings_tab.png" data-alt="MineServe Networking and Settings">Networking</button>
-            <button type="button" class="showcase-subchip" data-src="assets/screenshots/settings.png" data-alt="MineServe App Settings">App Settings</button>
-          </div>
+          <div id="showcase-subtabs" class="showcase-subtabs hidden" aria-label="Screen views"></div>
 
           <div class="showcase-stage">
-            <img id="showcase-img" src="assets/screenshots/dashboard.png" alt="MineServe Android Dashboard" />
+            <img id="showcase-img" class="showcase-wide-img" src="assets/screenshots/desktop.png" alt="MineServe desktop Minecraft server manager showing live console and telemetry" />
+            <div id="showcase-phone-grid" class="showcase-phone-grid hidden" aria-label="Android app screenshots"></div>
             <div id="showcase-fallback" class="showcase-slot-fallback hidden">
               <div class="showcase-slot-icon">
                 <svg class="ms-icon ms-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h14q.825 0 1.413.588T21 5v14q0 .825-.587 1.413T19 21zm0-2h14V5H5zm1-2h12l-3.75-5l-3 4L9 13z"/></svg>
@@ -325,7 +319,7 @@
     <section id="features" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Architecture &amp; Capabilities</span>
+          <span class="section-tag">Features</span>
           <h2>Built for Phones, Workstations &amp; Homelab Servers</h2>
           <p>Zero ads, zero proprietary bloat, and full local control on every platform.</p>
         </div>
@@ -338,8 +332,8 @@
               </div>
               <span class="bento-badge">100% Rootless</span>
             </div>
-            <h3>Rootless Android Execution (PRoot)</h3>
-            <p>Runs a clean Ubuntu userspace environment inside PRoot on standard unrooted Android phones and tablets, complete with isolated OpenJDK 8, 17, 21, and 25 runtimes, background service safeguards, and SAF storage backups.</p>
+            <h3>Run Servers on Android (No Root)</h3>
+            <p>Runs real Minecraft servers on standard unrooted Android phones and tablets, complete with automatic Java 8, 17, 21, and 25 setup, battery and heat safeguards, and folder backups.</p>
             <div class="bento-meta">
               <span class="m3-chip">Zero Root Required</span>
               <span class="m3-chip">Battery &amp; Thermal Safeguards</span>
@@ -352,10 +346,10 @@
               <div class="bento-icon bento-icon--secondary">
                 <svg class="ms-icon ms-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20v-2h20v2zm2-3q-.825 0-1.412-.587T2 15V5q0-.825.588-1.412T4 3h16q.825 0 1.413.588T22 5v10q0 .825-.587 1.413T20 17zm0-2h16V5H4z"/></svg>
               </div>
-              <span class="bento-badge">Compose Multiplatform</span>
+              <span class="bento-badge">Native Desktop App</span>
             </div>
-            <h3>Native KMP Desktop Studio</h3>
-            <p>Full-speed native execution on Linux, Windows, and macOS with zero container overhead, 280dp persistent server drawer, live CPU/Memory/TPS telemetry charts, and HiDPI scaling.</p>
+            <h3>Fast Native Desktop App</h3>
+            <p>Full-speed native app for Linux, Windows, and macOS with zero container overhead, instant server switching, and live CPU, memory, and TPS charts.</p>
             <div class="bento-meta">
               <span class="m3-chip">Linux / Windows / macOS</span>
               <span class="m3-chip">Zero Container Overhead</span>
@@ -369,11 +363,11 @@
               </div>
               <span class="bento-badge">Web Admin</span>
             </div>
-            <h3>Homelab Web Admin</h3>
-            <p>Deploy via <span class="mono">mineserve --headless</span> or <span class="mono">systemd</span> on any home server or VPS. Includes multi-user RBAC (Owner, Admin, Moderator, Viewer), real-time SSE console logs, in-browser file editor, and CSV audit exports.</p>
+            <h3>Browser Web Admin</h3>
+            <p>Run in Web-Only Mode with <span class="mono">mineserve --headless</span> or <span class="mono">systemd</span> on any home server or VPS. Includes team roles (Owner, Admin, Moderator, Viewer), live console logs, browser file editor, and activity log exports.</p>
             <div class="bento-meta">
-              <span class="m3-chip">Multi-User RBAC</span>
-              <span class="m3-chip">Live SSE Console</span>
+              <span class="m3-chip">Team Permissions</span>
+              <span class="m3-chip">Live Console</span>
             </div>
           </article>
 
@@ -382,10 +376,10 @@
               <div class="bento-icon bento-icon--tertiary">
                 <svg class="ms-icon ms-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m-1-2.05V18q-.825 0-1.412-.587T9 16v-1l-4.8-4.8q-.075.45-.137.9T4 12q0 3.025 1.988 5.3T11 19.95m6.9-2.55q.5-.55.9-1.187t.663-1.325t.387-1.413T20 12q0-2.45-1.362-4.475T15 4.6V5q0 .825-.587 1.413T13 7h-2v2q0 .425-.288.713T10 10H8v2h6q.425 0 .713.288T15 13v3h1q.65 0 1.175.388T17.9 17.4"/></svg>
               </div>
-              <span class="bento-badge bento-badge--tertiary">CGNAT Ready</span>
+              <span class="bento-badge bento-badge--tertiary">No Port Forwarding</span>
             </div>
-            <h3>Zero-Config Tunneling &amp; UPnP</h3>
-            <p>Automatic UPnP and NAT-PMP router port mapping, plus built-in <span class="mono">bore.pub</span> and <span class="mono">Playit.gg</span> tunnels that work behind mobile 4G/5G and CGNAT without router login. Upgrade optionally to MineServe Cloud for vanity <span class="mono">*.play.mineserve.app</span> domains.</p>
+            <h3>Play With Friends Without Port Forwarding</h3>
+            <p>Automatic UPnP and NAT-PMP router port mapping, plus built-in <span class="mono">bore.pub</span> and <span class="mono">Playit.gg</span> tunnels that work on mobile data and CGNAT without router login. Upgrade optionally to MineServe Cloud for custom <span class="mono">*.play.mineserve.app</span> addresses.</p>
             <div class="bento-meta">
               <span class="m3-chip">Bore &amp; Playit.gg</span>
               <span class="m3-chip">UPnP / NAT-PMP</span>
@@ -399,7 +393,7 @@
                 <svg class="ms-icon ms-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22q-.425 0-.712-.288T11 21v-2H7q-.825 0-1.412-.587T5 17v-4H3q-.425 0-.712-.288T2 12t.288-.712T3 11h2V7q0-.825.588-1.412T7 5h4V3q0-.425.288-.712T12 2t.713.288T13 3v2h4q.825 0 1.413.588T19 7v4h2q.425 0 .713.288T22 12t-.288.713T21 13h-2v4q0 .825-.587 1.413T17 19h-4v2q0 .425-.288.713T12 22"/></svg>
               </div>
             </div>
-            <h3>Modrinth &amp; .mrpack Filtering</h3>
+            <h3>1-Click Mods, Plugins &amp; Modpacks</h3>
             <p>Browse plugins and mods in-app or import <span class="mono">.mrpack</span> modpacks with automatic client-only mod filtering so servers boot cleanly.</p>
           </article>
 
@@ -409,8 +403,8 @@
                 <svg class="ms-icon ms-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 21l-6-2.1l-4.65 1.8q-.5.2-.925-.112T3 19.75V5.75q0-.325.188-.575T3.7 4.8L9 3l6 2.1l4.65-1.8q.5-.2.925.113T21 4.25v14q0 .325-.187.575t-.513.375zm-1-2.45V6.85l-4-1.4v11.7z"/></svg>
               </div>
             </div>
-            <h3>2D Live Map &amp; World Tools</h3>
-            <p>Pan Squaremap 2D world tiles in-app, pre-generate chunks, inspect <span class="mono">.mca</span> regions, and prune uninhabited chunks.</p>
+            <h3>Live World Map &amp; World Tools</h3>
+            <p>Pan 2D world tiles in-app with Squaremap, pre-generate chunks, and trim unused chunks to shrink world size.</p>
           </article>
 
           <article class="bento-card bento-span-4">
@@ -419,8 +413,8 @@
                 <svg class="ms-icon ms-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h11.175q.4 0 .763.15t.637.425l2.85 2.85q.275.275.425.638t.15.762V19q0 .825-.587 1.413T19 21zm7-3q1.25 0 2.125-.875T15 15t-.875-2.125T12 12t-2.125.875T9 15t.875 2.125T12 18m-6-8h9V6H6z"/></svg>
               </div>
             </div>
-            <h3>Backups, Standby &amp; Webhooks</h3>
-            <p>Automated <span class="mono">.zip</span> backups to WebDAV, SAF, or Cloudflare R2, sleep-on-idle with auto-wake, cron tasks, and Discord webhooks.</p>
+            <h3>Automatic Backups &amp; Auto-Sleep</h3>
+            <p>Automated <span class="mono">.zip</span> backups to WebDAV, local folders, or encrypted cloud storage, idle auto-sleep with wake-on-ping, scheduled tasks, and Discord alerts.</p>
           </article>
         </div>
       </div>
@@ -592,7 +586,7 @@ sudo dnf install mineserve</div>
             <div class="linux-install-head">
               <div>
                 <h3>MineServe Desktop for Windows</h3>
-                <p>Native Compose Desktop Studio and Web-Only Mode (<span class="mono">--headless</span>) on Windows 10 &amp; Windows 11 (<span class="mono">x64</span>) with automatic OpenJDK 8-25 management and Defender firewall checks.</p>
+                <p>Native desktop app and Web-Only Mode (<span class="mono">--headless</span>) on Windows 10 &amp; Windows 11 (<span class="mono">x64</span>) with automatic Java 8-25 management and Defender firewall checks.</p>
               </div>
               <a href="https://github.com/devwithzachary/MineServe/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-asset-match="-windows-x64\.msi$" data-allow-prerelease="true">Download .msi Installer</a>
             </div>
@@ -627,7 +621,7 @@ sudo dnf install mineserve</div>
             <div class="card card-flex">
               <div>
                 <h3>MSI Installer <span class="badge-tag">RECOMMENDED</span></h3>
-                <p>Per-user Windows Installer with Start Menu shortcut, clean upgrades, and bundled JRE.</p>
+                <p>Per-user Windows Installer with Start Menu shortcut, clean upgrades, and Java included.</p>
               </div>
               <div class="download-card-actions">
                 <a href="https://github.com/devwithzachary/MineServe/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-asset-match="-windows-x64\.msi$" data-allow-prerelease="true">Download .msi</a>
@@ -660,7 +654,7 @@ sudo dnf install mineserve</div>
             <div class="linux-install-head">
               <div>
                 <h3>MineServe Desktop for macOS</h3>
-                <p>Native Compose Desktop Studio and Web-Only Mode (<span class="mono">--headless</span>) on Apple Silicon (<span class="mono">arm64</span>) and Intel (<span class="mono">x64</span>) Macs.</p>
+                <p>Native desktop app and Web-Only Mode (<span class="mono">--headless</span>) on Apple Silicon (<span class="mono">arm64</span>) and Intel (<span class="mono">x64</span>) Macs.</p>
               </div>
               <div class="download-card-actions" style="margin-top:0;">
                 <a href="https://github.com/devwithzachary/MineServe/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-asset-match="-macos-arm64\.dmg$" data-allow-prerelease="true">Apple Silicon (.dmg)</a>
@@ -671,7 +665,7 @@ sudo dnf install mineserve</div>
             <div class="cmd-grid">
               <div class="cmd-box">
                 <div class="cmd-box-header">
-                  <span class="cmd-box-title"><span>Beta Gatekeeper Fix (After Copying to /Applications)</span></span>
+                  <span class="cmd-box-title"><span>macOS Gatekeeper Fix (After Copying to /Applications)</span></span>
                   <button class="copy-cmd-btn" type="button" data-copy="xattr -dr com.apple.quarantine /Applications/MineServe.app">Copy</button>
                 </div>
                 <div class="cmd-code">
@@ -698,7 +692,7 @@ sudo dnf install mineserve</div>
             <div class="card card-flex">
               <div>
                 <h3>Apple Silicon <span class="badge-tag">M1 - M4</span></h3>
-                <p>Native <span class="mono">arm64</span> <span class="mono">.dmg</span> bundle with embedded JRE and automatic Rosetta fallback for Java 8.</p>
+                <p>Native <span class="mono">arm64</span> <span class="mono">.dmg</span> bundle with Java included and automatic Rosetta fallback for Java 8.</p>
               </div>
               <div class="download-card-actions">
                 <a href="https://github.com/devwithzachary/MineServe/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-asset-match="-macos-arm64\.dmg$" data-allow-prerelease="true">Download arm64 .dmg</a>
@@ -716,7 +710,7 @@ sudo dnf install mineserve</div>
             <div class="card card-flex">
               <div>
                 <h3>Portable Tarball <span class="badge-tag">.tar.gz</span></h3>
-                <p>Lightweight CLI/GUI archive without bundled JRE (requires Java 21+ on your Mac).</p>
+                <p>Lightweight CLI/GUI archive without bundled Java (requires Java 21+ on your Mac).</p>
               </div>
               <div class="download-card-actions">
                 <a href="https://github.com/devwithzachary/MineServe/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-asset-match="-macos-arm64-portable\.tar\.gz$" data-allow-prerelease="true">Download arm64 .tar.gz</a>
@@ -760,8 +754,8 @@ sudo dnf install mineserve</div>
           <div class="steps-grid">
             <div class="card">
               <div class="step-number">1</div>
-              <h3>Rootless PRoot Setup</h3>
-              <p>On first launch, MineServe automatically sets up an isolated Ubuntu environment and OpenJDK 21 in user-space.</p>
+              <h3>Automatic First-Run Setup</h3>
+              <p>On first launch, MineServe automatically sets up an isolated server environment and Java 21 with zero root access.</p>
             </div>
             <div class="card">
               <div class="step-number">2</div>
@@ -790,7 +784,7 @@ sudo dnf install mineserve</div>
             <div class="cmd-grid">
               <div class="cmd-box">
                 <div class="cmd-box-header">
-                  <span class="cmd-box-title"><span>Docker Run (Latest Stable / Beta)</span></span>
+                  <span class="cmd-box-title"><span>Docker Run (Latest)</span></span>
                   <button class="copy-cmd-btn" type="button" data-copy="docker run -d --name mineserve -p 8080:8080 -p 8081:8081 -p 25565:25565/tcp -p 25565:25565/udp -p 19132:19132/udp -v mineserve-data:/data ghcr.io/devwithzachary/mineserve:latest">Copy</button>
                 </div>
                 <div class="cmd-code cmd-code--multi">docker run -d --name mineserve \
@@ -817,8 +811,8 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
 
           <div class="grid-3">
             <div class="card">
-              <h3>WebUI &amp; Live Map</h3>
-              <p><span class="mono">8080/tcp</span> serves the Material Design 3 Web Remote Admin; <span class="mono">8081/tcp</span> serves Squaremap 2D world tiles.</p>
+              <h3>Web Admin &amp; Live Map</h3>
+              <p><span class="mono">8080/tcp</span> serves the browser Web Admin panel; <span class="mono">8081/tcp</span> serves Squaremap 2D world tiles.</p>
             </div>
             <div class="card">
               <h3>Minecraft Game Ports</h3>
@@ -900,7 +894,7 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Optional Add-On</span>
-          <h2>MineServe Cloud: Custom Addresses &amp; R2 Backups</h2>
+          <h2>MineServe Cloud: Custom Addresses &amp; Encrypted Backups</h2>
           <p>MineServe is 100% free, ad-free, and GPL-3.0 open source forever. Subscribing to MineServe Cloud is optional and directly funds ongoing independent development.</p>
           <p id="web-currency-note" class="hidden" style="font-size: 13px; color: var(--md-sys-color-primary); margin-top: 8px;"></p>
           <div style="display: flex; justify-content: center; margin-top: 16px;">
@@ -922,13 +916,13 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
               <ul class="feature-list">
                 <li>Unlimited local servers on Android &amp; Desktop</li>
                 <li>All 11 Java, Modded, Bedrock &amp; Proxy engines</li>
-                <li>Multi-User LAN Web Admin, RBAC &amp; Audit Log</li>
+                <li>Multi-User LAN Web Admin &amp; Activity Log</li>
                 <li>Automatic UPnP / NAT-PMP port forwarding</li>
                 <li>Free bore.pub &amp; Playit.gg public tunnels</li>
-                <li>Local zip, Nextcloud/WebDAV &amp; SAF backups</li>
+                <li>Local zip, Nextcloud/WebDAV &amp; folder backups</li>
               </ul>
             </div>
-            <a href="#download" class="btn btn-secondary">Download Free Studio</a>
+            <a href="#download" class="btn btn-secondary">Download Free App</a>
           </div>
 
           <div class="pricing-card featured">
@@ -943,7 +937,7 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
                 <li><strong>1 Custom Vanity Address</strong> (<span class="mono">name.play.mineserve.app</span>)</li>
                 <li><strong>Static Default Port 25565</strong> (no random port numbers)</li>
                 <li><strong>Remote HTTPS Web Admin &amp; Live Map</strong> (<span class="mono">name.panel.mineserve.app</span>)</li>
-                <li><strong>10 GB Encrypted Cloudflare R2</strong> cloud backup storage</li>
+                <li><strong>10 GB Encrypted, Secure Cloud Backups</strong></li>
                 <li>Multi-region low-latency relays (US, UK, EU, AP)</li>
               </ul>
             </div>
@@ -961,8 +955,8 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
                 <li>Everything in Plus, plus:</li>
                 <li><strong>Up to 3 Custom Vanity Addresses</strong></li>
                 <li><strong>Short Vanity Domain</strong> (<span class="mono">name.playms.uk</span>) or Bring Your Own Domain (CNAME / SRV)</li>
-                <li><strong>50 GB Encrypted Cloudflare R2</strong> cloud backup storage</li>
-                <li>Simultaneous Java TCP + Bedrock UDP tunnel relays</li>
+                <li><strong>50 GB Encrypted, Secure Cloud Backups</strong></li>
+                <li>Java + Bedrock Cross-Play Tunnels (TCP &amp; UDP)</li>
               </ul>
             </div>
             <a href="https://cloud.mineserve.app" target="_blank" rel="noopener noreferrer" class="btn btn-tertiary">Start MineServe Pro</a>
@@ -1001,7 +995,7 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
               <tr>
                 <td>Off-Device Backups</td>
                 <td>Manual / self-hosted WebDAV</td>
-                <td class="compare-highlight">10 GB encrypted Cloudflare R2</td>
+                <td class="compare-highlight">10 GB encrypted cloud backups</td>
                 <td>Limited snapshot slots</td>
               </tr>
               <tr>
@@ -1130,6 +1124,40 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
       </div>
     </section>
 
+    <!-- Guides & Comparisons -->
+    <section id="guides" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Guides &amp; Comparisons</span>
+          <h2>Quick-Start Tutorials</h2>
+          <p>Step-by-step setup guides for free hosting, Java + Bedrock cross-play, and unrooted Android.</p>
+        </div>
+
+        <div class="guides-grid">
+          <a href="guides/host-minecraft-server-free.html" class="guide-link-card">
+            <span class="badge-tag">Quick Start</span>
+            <h3>Host a Free Minecraft Server</h3>
+            <p>3-step setup on Windows, macOS, Linux, Docker, or Android without manual port forwarding.</p>
+          </a>
+          <a href="guides/mineserve-vs-crafty-pterodactyl-aternos.html" class="guide-link-card">
+            <span class="badge-tag">2026 Comparison</span>
+            <h3>MineServe vs Crafty, Pterodactyl &amp; Aternos</h3>
+            <p>Side-by-side breakdown of setup dependencies, tunnels, RAM limits, and when to choose each tool.</p>
+          </a>
+          <a href="guides/java-bedrock-crossplay-server.html" class="guide-link-card">
+            <span class="badge-tag">Cross-Play</span>
+            <h3>Java + Bedrock Server (GeyserMC)</h3>
+            <p>Automatic Paper + GeyserMC + Floodgate setup so PC, console, and mobile friends play together.</p>
+          </a>
+          <a href="guides/android-minecraft-server-no-root.html" class="guide-link-card">
+            <span class="badge-tag">Android</span>
+            <h3>Android Server Without Root</h3>
+            <p>Turn a spare Android 8.0+ phone into a server with zero root, automatic Java setup, and battery safeguards.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ -->
     <section id="faq" class="section">
       <div class="container">
@@ -1144,21 +1172,21 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
               <span>Does MineServe require root access on Android?</span>
               <span class="mono">+</span>
             </button>
-            <div class="faq-a">No. On Android, MineServe runs an isolated Ubuntu rootfs inside PRoot completely in userspace, so your phone or tablet never needs to be rooted.</div>
+            <div class="faq-a">No. On Android, MineServe runs inside an isolated sandbox in user space, so your phone or tablet never needs to be rooted.</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button">
               <span>How do Desktop and Web-Only Mode work?</span>
               <span class="mono">+</span>
             </button>
-            <div class="faq-a">On Linux, Windows, and macOS, MineServe runs natively without PRoot or container overhead. On Linux you can install with one command (<span class="mono">curl -fsSL https://mineserve.app/install.sh | bash</span>) and run either the Compose Desktop GUI or Web-Only Mode (<span class="mono">mineserve --headless</span>) controlled from any browser on port 8080.</div>
+            <div class="faq-a">On Linux, Windows, and macOS, MineServe runs natively with no container overhead. On Linux you can install with one command (<span class="mono">curl -fsSL https://mineserve.app/install.sh | bash</span>) and run either the Desktop app or Web-Only Mode (<span class="mono">mineserve --headless</span>) controlled from any browser on port 8080.</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button">
               <span>Is MineServe free? Do I need MineServe Cloud?</span>
               <span class="mono">+</span>
             </button>
-            <div class="faq-a">Yes, the Android app, Desktop Studio, and Web-Only Mode are 100% free, ad-free, and GPL-3.0 open source. All local hosting, Multi-User Web Admin, UPnP/Bore/Playit networking, and WebDAV backups are free. MineServe Cloud is strictly optional for vanity <span class="mono">*.play.mineserve.app</span> / <span class="mono">*.playms.uk</span> addresses and Cloudflare R2 backups.</div>
+            <div class="faq-a">Yes, the Android app, Desktop app, and Web-Only Mode are 100% free, ad-free, and GPL-3.0 open source. All local hosting, Multi-User Web Admin, UPnP/Bore/Playit networking, and WebDAV backups are free. MineServe Cloud is strictly optional for custom <span class="mono">*.play.mineserve.app</span> / <span class="mono">*.playms.uk</span> addresses and encrypted cloud backups.</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button">
@@ -1192,6 +1220,14 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
       </div>
     </section>
   </main>
+
+  <div id="showcase-lightbox" class="showcase-lightbox hidden" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+    <div class="showcase-lightbox-dialog">
+      <button id="showcase-lightbox-close" class="showcase-lightbox-close" type="button" aria-label="Close enlarged screenshot">Close</button>
+      <img id="showcase-lightbox-img" src="" alt="" />
+      <p id="showcase-lightbox-caption" class="showcase-lightbox-caption"></p>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">

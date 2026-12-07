@@ -140,51 +140,99 @@ document.addEventListener("DOMContentLoaded", () => {
 
   selectDownloadTab(activeOs.tab);
 
-  // Interactive 28px-radius Screenshot Switcher (Desktop, Android, Web-Only Mode)
+  // Interactive 28px-radius Screenshot Switcher + Lightbox (Desktop, Android, Web-Only Mode)
   const platformTabs = document.querySelectorAll("[data-platform]");
   const stageImg = document.getElementById("showcase-img");
+  const phoneGrid = document.getElementById("showcase-phone-grid");
   const stageFallback = document.getElementById("showcase-fallback");
   const fallbackTitle = document.getElementById("showcase-fallback-title");
   const fallbackDesc = document.getElementById("showcase-fallback-desc");
   const fallbackPath = document.getElementById("showcase-fallback-path");
   const captionEl = document.getElementById("showcase-caption");
-  const androidSubtabsWrap = document.getElementById("showcase-android-subtabs");
-  const androidSubchips = document.querySelectorAll(".showcase-subchip");
+  const subtabsWrap = document.getElementById("showcase-subtabs");
+  const lightbox = document.getElementById("showcase-lightbox");
+  const lightboxImg = document.getElementById("showcase-lightbox-img");
+  const lightboxCaption = document.getElementById("showcase-lightbox-caption");
+  const lightboxClose = document.getElementById("showcase-lightbox-close");
 
-  const showcaseMeta = {
+  const showcaseData = {
     desktop: {
-      src: "assets/screenshots/desktop.png",
-      alt: "MineServe Desktop Studio Workspace",
-      caption: "Native KMP Desktop Studio: 280dp drawer, inline LAN/Tunnel chips, and 6-tab server workspace.",
-      slotTitle: "Desktop Studio Screenshot Slot",
-      slotDesc: "Drop a real Compose Multiplatform Desktop screenshot into this slot to display it automatically.",
-      slotPath: "assets/screenshots/desktop.png"
+      mode: "wide",
+      caption: "Desktop app for Windows, macOS, and Linux with live console, performance charts, and one-click server controls.",
+      slotTitle: "Desktop Screenshot Slot",
+      slotDesc: "Drop a Compose Multiplatform Desktop screenshot into this slot to display it automatically.",
+      screens: [
+        {
+          label: "Console & Workspace",
+          src: "assets/screenshots/desktop.png",
+          alt: "MineServe desktop Minecraft server manager showing live console and telemetry"
+        }
+      ]
     },
     android: {
-      src: "assets/screenshots/dashboard.png",
-      alt: "MineServe Android Dashboard",
-      caption: "Rootless Android Studio: manage Paper, Modded, Bedrock, and Proxy instances on-device.",
+      mode: "phone-grid",
+      caption: "Android app (no root): run Paper, Modded, Bedrock, and Proxy servers directly on your phone.",
       slotTitle: "Android Screenshot Slot",
       slotDesc: "Android screenshots are loaded from assets/screenshots/.",
-      slotPath: "assets/screenshots/dashboard.png"
+      sets: [
+        {
+          label: "Core Screens",
+          screens: [
+            { label: "Dashboard", src: "assets/screenshots/dashboard.png", alt: "MineServe Android dashboard showing local Minecraft servers" },
+            { label: "Live Console", src: "assets/screenshots/console.png", alt: "MineServe Android PTY server console and quick macros" },
+            { label: "Performance", src: "assets/screenshots/server_detail.png", alt: "MineServe Android CPU, RAM, and TPS telemetry" }
+          ]
+        },
+        {
+          label: "Tools & Setup",
+          screens: [
+            { label: "Modrinth Browser", src: "assets/screenshots/plugins_search.png", alt: "MineServe Modrinth plugin and mod browser on Android" },
+            { label: "Networking & Tunnels", src: "assets/screenshots/settings_tab.png", alt: "MineServe UPnP, bore.pub, Playit.gg, and Cloud tunneling" },
+            { label: "App Settings", src: "assets/screenshots/settings.png", alt: "MineServe Android theme, Cloud sync, and container runtime settings" }
+          ]
+        }
+      ]
     },
     webui: {
-      src: "assets/screenshots/webui.png",
-      alt: "MineServe Web-Only Mode",
-      caption: "Web Remote Admin: 1:1 Material Design 3 browser panel with RBAC, live SSE logs, and file editor.",
+      mode: "wide",
+      caption: "Web-Only Mode: manage servers, team permissions, live console logs, and files from any browser.",
       slotTitle: "Web-Only Mode Screenshot Slot",
-      slotDesc: "Drop a real Web-Only Mode browser screenshot into this slot to display it automatically.",
-      slotPath: "assets/screenshots/webui.png"
+      slotDesc: "Drop a Web-Only Mode browser screenshot into this slot to display it automatically.",
+      screens: [
+        {
+          label: "Console & Web Admin",
+          src: "assets/screenshots/webui.png",
+          alt: "MineServe browser Web Admin panel managing a running PaperMC server"
+        }
+      ]
     }
   };
 
-  const setStageImage = (src, alt) => {
-    if (!stageImg || !stageFallback) return;
-    stageFallback.classList.add("hidden");
-    stageImg.classList.remove("hidden");
-    stageImg.alt = alt;
-    stageImg.src = src;
+  const openLightbox = (src, alt) => {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt;
+    if (lightboxCaption) lightboxCaption.textContent = alt;
+    lightbox.classList.remove("hidden");
   };
+
+  const closeLightbox = () => {
+    if (!lightbox || !lightboxImg) return;
+    lightbox.classList.add("hidden");
+    lightboxImg.src = "";
+  };
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightbox && !lightbox.classList.contains("hidden")) {
+      closeLightbox();
+    }
+  });
 
   if (stageImg && stageFallback) {
     stageImg.addEventListener("load", () => {
@@ -195,48 +243,96 @@ document.addEventListener("DOMContentLoaded", () => {
       stageImg.classList.add("hidden");
       stageFallback.classList.remove("hidden");
     });
+    stageImg.addEventListener("click", () => {
+      if (stageImg.src) openLightbox(stageImg.src, stageImg.alt);
+    });
   }
+
+  const showWideScreen = (screen) => {
+    if (!stageImg || !phoneGrid || !stageFallback) return;
+    phoneGrid.classList.add("hidden");
+    stageFallback.classList.add("hidden");
+    if (fallbackPath) fallbackPath.textContent = screen.src;
+    stageImg.classList.remove("hidden");
+    stageImg.alt = screen.alt;
+    stageImg.src = screen.src;
+  };
+
+  const showPhoneSet = (screens) => {
+    if (!stageImg || !phoneGrid || !stageFallback) return;
+    stageImg.classList.add("hidden");
+    stageFallback.classList.add("hidden");
+    phoneGrid.replaceChildren();
+    screens.forEach((item) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "showcase-phone-card";
+      card.addEventListener("click", () => openLightbox(item.src, item.alt));
+
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.alt;
+      img.loading = "lazy";
+
+      const label = document.createElement("span");
+      label.className = "showcase-phone-label";
+      label.textContent = item.label;
+
+      card.append(img, label);
+      phoneGrid.appendChild(card);
+    });
+    phoneGrid.classList.remove("hidden");
+  };
+
+  const renderPlatformShowcase = (key) => {
+    const data = showcaseData[key];
+    if (!data) return;
+
+    platformTabs.forEach((t) => {
+      const isActive = t.getAttribute("data-platform") === key;
+      t.classList.toggle("active", isActive);
+      t.setAttribute("aria-selected", isActive ? "true" : "false");
+    });
+
+    if (captionEl) captionEl.textContent = data.caption;
+    if (fallbackTitle) fallbackTitle.textContent = data.slotTitle;
+    if (fallbackDesc) fallbackDesc.textContent = data.slotDesc;
+
+    const items = data.mode === "phone-grid" ? data.sets : data.screens;
+    if (subtabsWrap) {
+      subtabsWrap.replaceChildren();
+      subtabsWrap.classList.toggle("hidden", items.length <= 1);
+      if (items.length > 1) {
+        items.forEach((item, idx) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = idx === 0 ? "showcase-subchip active" : "showcase-subchip";
+          chip.textContent = item.label;
+          chip.addEventListener("click", () => {
+            subtabsWrap.querySelectorAll(".showcase-subchip").forEach((c) => c.classList.remove("active"));
+            chip.classList.add("active");
+            if (data.mode === "phone-grid") showPhoneSet(item.screens);
+            else showWideScreen(item);
+          });
+          subtabsWrap.appendChild(chip);
+        });
+      }
+    }
+
+    if (data.mode === "phone-grid") {
+      showPhoneSet(data.sets[0].screens);
+    } else {
+      showWideScreen(data.screens[0]);
+    }
+  };
 
   platformTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
-      const key = tab.getAttribute("data-platform");
-      const meta = showcaseMeta[key];
-      if (!meta) return;
-
-      platformTabs.forEach((t) => {
-        const isActive = t === tab;
-        t.classList.toggle("active", isActive);
-        t.setAttribute("aria-selected", isActive ? "true" : "false");
-      });
-
-      if (captionEl) captionEl.textContent = meta.caption;
-      if (fallbackTitle) fallbackTitle.textContent = meta.slotTitle;
-      if (fallbackDesc) fallbackDesc.textContent = meta.slotDesc;
-      if (fallbackPath) fallbackPath.textContent = meta.slotPath;
-      if (androidSubtabsWrap) {
-        androidSubtabsWrap.classList.toggle("hidden", key !== "android");
-      }
-
-      if (key === "android") {
-        const activeSub = document.querySelector(".showcase-subchip.active");
-        const subSrc = activeSub?.getAttribute("data-src") || meta.src;
-        const subAlt = activeSub?.getAttribute("data-alt") || meta.alt;
-        setStageImage(subSrc, subAlt);
-      } else {
-        setStageImage(meta.src, meta.alt);
-      }
+      renderPlatformShowcase(tab.getAttribute("data-platform"));
     });
   });
 
-  androidSubchips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      androidSubchips.forEach((c) => c.classList.remove("active"));
-      chip.classList.add("active");
-      const src = chip.getAttribute("data-src");
-      const alt = chip.getAttribute("data-alt") || "MineServe Android Screen";
-      if (src) setStageImage(src, alt);
-    });
-  });
+  renderPlatformShowcase(detectedOs === "android" ? "android" : "desktop");
 
   // FAQ accordion
   document.querySelectorAll(".faq-item .faq-q").forEach((btn) => {
