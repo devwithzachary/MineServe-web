@@ -38,7 +38,6 @@
 
   <link rel="stylesheet" href="css/mineserve-m3-tokens.css" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/hosting-waitlist.css" />
 
   <script defer src="https://stats.devwithzachary.com/stats"
     data-website-id="0f927c80-a65d-484a-ac6d-f5de10c83bec"
@@ -172,7 +171,6 @@
         <a href="#download">Downloads</a>
         <a href="#engines">Engines</a>
         <a href="#cloud">Cloud</a>
-        <a href="#hosting">Hosting</a>
         <a href="guides.html">Guides</a>
         <a href="guides/mineserve-vs-crafty-pterodactyl-aternos.html">Comparisons</a>
         <a href="changelog.html">Changelog</a>
@@ -1025,114 +1023,6 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
       </div>
     </section>
 
-    <!-- MineServe Managed Hosting (Early Access Waitlist) -->
-    <section id="hosting" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Early Access Waitlist</span>
-          <h2>MineServe Managed Hosting (24/7 Cloud Servers)</h2>
-          <p>Want your world online 24/7 without leaving your phone or PC powered on? Dedicated Ryzen hardware, 1:1 RAM (zero overselling), built-in Game DDoS protection, MineServe Cloud perks included, and 1-tap migration from the MineServe app.</p>
-        </div>
-
-        <div class="hosting-tiers-grid" role="group" aria-label="Target hosting tiers">
-          <button type="button" class="hosting-tier-card" data-plan-tier="2gb" aria-pressed="false">
-            <div>
-              <div class="hosting-tier-head">
-                <h3>Starter</h3>
-                <span class="badge-tag">2 GB RAM</span>
-              </div>
-              <div class="hosting-tier-price">£3.99 <span>/ mo</span></div>
-            </div>
-            <p class="hosting-tier-specs">10 GB NVMe, Vanilla or Paper SMP for 2 to 5 friends, Cloud perks included.</p>
-          </button>
-
-          <button type="button" class="hosting-tier-card is-selected" data-plan-tier="4gb" aria-pressed="true">
-            <div>
-              <div class="hosting-tier-head">
-                <h3>Standard</h3>
-                <span class="badge-tag">4 GB RAM</span>
-              </div>
-              <div class="hosting-tier-price">£7.99 <span>/ mo</span></div>
-            </div>
-            <p class="hosting-tier-specs">25 GB NVMe, Paper + plugins or Bedrock Geyser cross-play, Cloud perks included.</p>
-          </button>
-
-          <button type="button" class="hosting-tier-card" data-plan-tier="8gb" aria-pressed="false">
-            <div>
-              <div class="hosting-tier-head">
-                <h3>Modded</h3>
-                <span class="badge-tag">8 GB RAM</span>
-              </div>
-              <div class="hosting-tier-price">£14.99 <span>/ mo</span></div>
-            </div>
-            <p class="hosting-tier-specs">50 GB NVMe, Fabric, Forge, or NeoForge modpacks with automatic client-mod filtering.</p>
-          </button>
-
-          <button type="button" class="hosting-tier-card" data-plan-tier="16gb" aria-pressed="false">
-            <div>
-              <div class="hosting-tier-head">
-                <h3>Community</h3>
-                <span class="badge-tag">16 GB RAM</span>
-              </div>
-              <div class="hosting-tier-price">£28.99 <span>/ mo</span></div>
-            </div>
-            <p class="hosting-tier-specs">100 GB NVMe, heavy modpacks or Velocity multi-server proxy networks.</p>
-          </button>
-        </div>
-
-        <div class="waitlist-panel">
-          <div class="waitlist-panel-head">
-            <h3>Join the Early Access Waitlist</h3>
-            <p>Help us choose the first server regions and hardware. Zero spam: we only email you once when Early Access opens in your region.</p>
-          </div>
-
-          <form id="hosting-waitlist-form" novalidate>
-            <div class="waitlist-form-grid">
-              <div class="waitlist-field">
-                <label for="waitlist-email">Email Address</label>
-                <input id="waitlist-email" type="email" autocomplete="email" required placeholder="you@example.com" />
-              </div>
-              <div class="waitlist-field">
-                <label for="waitlist-region">Preferred Server Region</label>
-                <select id="waitlist-region">
-                  <option value="eu">Europe / UK</option>
-                  <option value="us-east">North America (US-East)</option>
-                  <option value="us-west">North America (US-West)</option>
-                  <option value="ap">Asia-Pacific (Singapore / Sydney)</option>
-                </select>
-              </div>
-              <div class="waitlist-field">
-                <label for="waitlist-plan">Target Plan</label>
-                <select id="waitlist-plan">
-                  <option value="2gb">Starter - 2 GB RAM (£3.99/mo)</option>
-                  <option value="4gb" selected>Standard - 4 GB RAM (£7.99/mo)</option>
-                  <option value="8gb">Modded - 8 GB RAM (£14.99/mo)</option>
-                  <option value="16gb">Community - 16 GB RAM (£28.99/mo)</option>
-                </select>
-              </div>
-              <div class="waitlist-field">
-                <label for="waitlist-billing">Preferred Billing Style</label>
-                <select id="waitlist-billing">
-                  <option value="monthly">Monthly Subscription (24/7)</option>
-                  <option value="payg">Pay-As-You-Go Credits (Auto-Sleep)</option>
-                </select>
-              </div>
-            </div>
-
-            <label class="waitlist-consent-row" for="waitlist-consent">
-              <input id="waitlist-consent" type="checkbox" required />
-              <span>Email me when MineServe Managed Hosting launches. Your address is stored separately from MineServe Cloud accounts and never used for marketing or spam (<a href="privacy.html#hosting-waitlist">Privacy Policy</a>).</span>
-            </label>
-
-            <div class="waitlist-actions">
-              <button id="waitlist-submit-btn" type="submit" class="btn btn-primary">Join Early Access Waitlist</button>
-            </div>
-            <div id="waitlist-feedback" class="waitlist-feedback hidden" role="status" aria-live="polite"></div>
-          </form>
-        </div>
-      </div>
-    </section>
-
     <!-- FAQ -->
     <section id="faq" class="section">
       <div class="container">
@@ -1217,7 +1107,6 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
   </footer>
 
   <script src="js/main.js"></script>
-  <script src="js/hosting-waitlist.js" defer></script>
 </body>
 
 </html>
