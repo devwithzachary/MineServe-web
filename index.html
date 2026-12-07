@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MineServe - Free Open-Source Minecraft Server Hosting App (Android, PC, Mac, Linux &amp; Docker)</title>
   <meta name="description"
-    content="Free, GPL-3.0 open-source Minecraft server hosting studio across Android (100% rootless), Windows, macOS, Linux, and Docker (:8080 WebUI) with Java + Bedrock cross-play and built-in tunnels." />
+    content="Free, GPL-3.0 open-source Minecraft server hosting studio across Android (100% rootless), Windows, macOS, Linux, and Docker (Web Admin) with Java + Bedrock cross-play and built-in tunnels." />
   <link rel="canonical" href="https://mineserve.app/" />
 
   <!-- OpenGraph / Social Card -->
@@ -73,7 +73,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Free, GPL-3.0 open-source Minecraft server manager for Android (rootless), Windows, macOS, Linux, and Docker with built-in Web Admin (:8080), automatic Java provisioning, and zero-config tunnels."
+        "description": "Free, GPL-3.0 open-source Minecraft server manager for Android (rootless), Windows, macOS, Linux, and Docker with built-in Web Admin, automatic Java provisioning, and zero-config tunnels."
       },
       {
         "@type": "Organization",
@@ -99,7 +99,7 @@
           },
           {
             "@type": "Question",
-            "name": "How do Desktop and Headless WebUI (:8080) work?",
+            "name": "How do Desktop and Headless Web Admin work?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "On Linux, Windows, and macOS, MineServe runs natively without PRoot or container overhead. On Linux you can install with one command (curl -fsSL https://mineserve.app/install.sh | bash) and run either the Compose Desktop GUI or the headless daemon (mineserve --headless) controlled from any browser on port 8080."
@@ -203,7 +203,7 @@
           </h1>
           <p class="hero-lead">
             Run Paper, Purpur, Folia, Fabric, Forge, NeoForge, Vanilla, Bedrock, and Proxy servers anywhere:
-            100% rootless on <strong>Android</strong>, natively on <strong>Linux, Windows, and macOS</strong>, or on any headless server via the <strong>:8080 WebUI</strong>.
+            100% rootless on <strong>Android</strong>, natively on <strong>Linux, Windows, and macOS</strong>, or on any headless server via the <strong>Web Admin panel</strong>.
           </p>
 
           <div class="hero-ctas">
@@ -266,7 +266,7 @@
           </div>
           <div class="terminal-lines">
             <div class="t-dim">$ curl -fsSL https://mineserve.app/install.sh | bash</div>
-            <div class="t-ok">[MineServe] Installed v2.0.0 (Desktop Studio + Headless :8080)</div>
+            <div class="t-ok">[MineServe] Installed v2.0.0 (Desktop + Headless Web Admin)</div>
             <div class="t-cyan">[Runtime] Provisioned isolated OpenJDK 21.0.5 LTS (64-bit)</div>
             <div>[14:22:01 INFO]: Starting minecraft server version 1.21.4 (Paper)</div>
             <div>[14:22:03 INFO]: Preparing level "world" (Done in 2.14s!)</div>
@@ -367,9 +367,9 @@
               <div class="bento-icon bento-icon--secondary">
                 <svg class="ms-icon ms-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22 6v12q0 .825-.587 1.413T20 20zm0-2h16V8H4zm2-2v-2h5v2zm1.4-3.6L6 11l1.4-1.4l2.8 2.8l-2.8 2.8L6 13.8z"/></svg>
               </div>
-              <span class="bento-badge mono">:8080</span>
+              <span class="bento-badge">Web Admin</span>
             </div>
-            <h3>Homelab Headless WebUI</h3>
+            <h3>Homelab Web Admin</h3>
             <p>Deploy via <span class="mono">mineserve --headless</span> or <span class="mono">systemd</span> on any home server or VPS. Includes multi-user RBAC (Owner, Admin, Moderator, Viewer), real-time SSE console logs, in-browser file editor, and CSV audit exports.</p>
             <div class="bento-meta">
               <span class="m3-chip">Multi-User RBAC</span>
@@ -475,7 +475,7 @@
                 <div class="cmd-box-header">
                   <span class="cmd-box-title">
                     <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22 6v12q0 .825-.587 1.413T20 20zm0-2h16V8H4zm2-2v-2h5v2zm1.4-3.6L6 11l1.4-1.4l2.8 2.8l-2.8 2.8L6 13.8z"/></svg>
-                    <span>Headless systemd (:8080)</span>
+                    <span>Headless systemd</span>
                   </span>
                   <button class="copy-cmd-btn" type="button" data-copy="curl -fsSL https://mineserve.app/install.sh | bash -s -- --headless">Copy</button>
                 </div>
@@ -575,7 +575,7 @@ sudo dnf install mineserve</div>
             </div>
             <div class="card">
               <div class="step-number">2</div>
-              <h3>Or Run Headless on :8080</h3>
+              <h3>Or Run Headless</h3>
               <p>On a homelab or VPS, pass <span class="mono">--headless</span>, open <span class="mono">http://&lt;server-ip&gt;:8080</span>, and sign in with the generated <span class="mono">admin</span> password.</p>
             </div>
             <div class="card">
@@ -680,7 +680,7 @@ sudo dnf install mineserve</div>
               </div>
               <div class="cmd-box">
                 <div class="cmd-box-header">
-                  <span class="cmd-box-title"><span>Headless WebUI Mode (:8080)</span></span>
+                  <span class="cmd-box-title"><span>Headless Mode</span></span>
                   <button class="copy-cmd-btn" type="button" data-copy="/Applications/MineServe.app/Contents/MacOS/MineServe --headless">Copy</button>
                 </div>
                 <div class="cmd-code">
@@ -771,7 +771,7 @@ sudo dnf install mineserve</div>
             <div class="card">
               <div class="step-number">3</div>
               <h3>Manage from Phone or Browser</h3>
-              <p>Use the native app, Quick Settings tile, or enable <strong>Web Remote Admin</strong> on port <span class="mono">:8080</span>.</p>
+              <p>Use the native app, Quick Settings tile, or enable <strong>Web Remote Admin</strong> (default port <span class="mono">8080</span>).</p>
             </div>
           </div>
         </div>
@@ -1148,7 +1148,7 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button">
-              <span>How do Desktop and Headless WebUI (:8080) work?</span>
+              <span>How do Desktop and Headless Web Admin work?</span>
               <span class="mono">+</span>
             </button>
             <div class="faq-a">On Linux, Windows, and macOS, MineServe runs natively without PRoot or container overhead. On Linux you can install with one command (<span class="mono">curl -fsSL https://mineserve.app/install.sh | bash</span>) and run either the Compose Desktop GUI or the headless daemon (<span class="mono">mineserve --headless</span>) controlled from any browser on port 8080.</div>

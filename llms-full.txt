@@ -17,7 +17,7 @@ GitHub: https://github.com/devwithzachary/MineServe
 | Linux (`amd64`, `arm64`) | Native `ProcessBuilder` | `install.sh`, `.deb` (APT), `.rpm` (DNF), `.AppImage`, `.pkg.tar.zst` (AUR), `.tar.gz` | Desktop GUI + `--headless` systemd daemon |
 | Windows (`x64`) | Native `ProcessBuilder` | `.msi`, `.exe`, portable `.zip`, Winget (`DevWithZachary.MineServe`) | Desktop GUI, system tray, `--headless` |
 | macOS (`arm64`, `x64`) | Native `ProcessBuilder` | `.dmg`, portable `.tar.gz` | Desktop GUI, menu bar, `launchd` `.plist`, `--headless` |
-| Docker (`amd64`, `arm64`) | Headless container | `ghcr.io/devwithzachary/mineserve:latest` | Web Admin on `:8080`, Squaremap on `:8081` |
+| Docker (`amd64`, `arm64`) | Headless container | `ghcr.io/devwithzachary/mineserve:latest` | Web Admin (default port 8080), Squaremap (default port 8081) |
 
 ---
 
@@ -55,7 +55,7 @@ Java Runtimes: Isolated Adoptium Temurin OpenJDK 8, 17, 21, and 25 are downloade
 
 ---
 
-## 4. Web Remote Admin (`:8080`) & CLI Reference
+## 4. Web Remote Admin & CLI Reference
 
 ### Web Remote Admin Features
 - Live ANSI/SSE console streaming, command history, Tab auto-complete, and custom console macros

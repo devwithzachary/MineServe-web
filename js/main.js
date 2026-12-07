@@ -171,7 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
     webui: {
       src: "assets/screenshots/webui.png",
       alt: "MineServe Headless WebUI",
-      caption: "Headless WebUI (:8080): 1:1 Material Design 3 browser panel with RBAC, live SSE logs, and file editor.",
+      caption: "Web Remote Admin: 1:1 Material Design 3 browser panel with RBAC, live SSE logs, and file editor.",
       slotTitle: "Headless WebUI Screenshot Slot",
       slotDesc: "Drop a real Headless WebUI browser screenshot into this slot to display it automatically.",
       slotPath: "assets/screenshots/webui.png"
