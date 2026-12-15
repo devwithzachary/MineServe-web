@@ -1,14 +1,14 @@
 Package: mineserve
-Version: 2.0.0
+Version: 2.0.1
 Architecture: amd64
 Maintainer: Zachary <https://github.com/devwithzachary/MineServe>
-Installed-Size: 192548
+Installed-Size: 192684
 Recommends: python3-dbus, python3-gi, xdg-utils
-Filename: pool/main/m/mineserve/MineServe-2.0.0-linux-amd64.deb
-Size: 94272932
-MD5sum: 14bb5c97d4b07cce2574829a38cc7b39
-SHA1: cbb6ac2e6b569523320c22b5d4605244a2374a04
-SHA256: c3b0edb65cb3bb835f56539bf868c23e2d523d1b6c4e223e0c290c0e991f7c5b
+Filename: pool/main/m/mineserve/MineServe-2.0.1-linux-amd64.deb
+Size: 94406236
+MD5sum: 30df964bc5427baa574970b4150725bf
+SHA1: 0c71f409931afd0091bd5306a36b8499e3a93eaf
+SHA256: 22e828d7aa94cd3624c8242166026fa1a17acc524090344bdcd02e8cf4be7bd5
 Section: games
 Priority: optional
 Homepage: https://mineserve.app
