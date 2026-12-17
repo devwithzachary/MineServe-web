@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-Host a Minecraft Server with Docker and Web Admin Panel - MineServe</title>
+  <meta name="description" content="Deploy MineServe on Docker (amd64 &amp; arm64) with a built-in Web Admin panel, automatic OpenJDK, Modrinth browser, RBAC, and built-in tunnels in one container.">
+  <link rel="canonical" href="https://mineserve.app/guides/docker-minecraft-server-web-panel.html">
+
+  <meta property="og:title" content="Self-Host a Minecraft Server with Docker and Web Admin Panel - MineServe">
+  <meta property="og:description" content="Run a full Minecraft server manager and Web Admin UI in a single multi-arch Docker container on Linux, Unraid, TrueNAS, or Raspberry Pi.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mineserve.app/guides/docker-minecraft-server-web-panel.html">
+  <meta property="og:image" content="https://mineserve.app/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mineserve.app/assets/og-cover.png">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/mineserve-m3-tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="https://stats.devwithzachary.com/stats"
+    data-website-id="0f927c80-a65d-484a-ac6d-f5de10c83bec"
+    data-domains="mineserve.app"></script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mineserve_web_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "name": "Self-Host a Minecraft Server with Docker and MineServe Web Admin",
+        "description": "Start a single multi-arch Docker container running MineServe Web-Only Mode with a browser control panel, automatic Java setup, and built-in tunnels.",
+        "totalTime": "PT2M",
+        "supply": [
+          { "@type": "HowToSupply", "name": "Docker Engine and Docker Compose on Linux amd64 or arm64 (including Raspberry Pi)" }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Start the MineServe container",
+            "text": "Run ghcr.io/devwithzachary/mineserve:latest with ports 8080, 8081, 25565, and 19132 mapped and a persistent /data volume."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Read the generated admin password",
+            "text": "Run docker logs mineserve | head -n 40 to copy the initial Owner password for the Web Admin panel."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Create your server in the Web Admin UI",
+            "text": "Open http://localhost:8080 in your browser, sign in as admin, and create a Paper, Fabric, Forge, NeoForge, or Bedrock cross-play server."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does MineServe Docker support ARM64 hosts like Raspberry Pi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. ghcr.io/devwithzachary/mineserve:latest is published as a multi-arch image for both linux/amd64 and linux/arm64."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does MineServe need MariaDB, Redis, or Nginx containers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. MineServe runs as a single self-contained container with its own embedded Web Admin server, file editor, Modrinth installer, and backup scheduler."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I reset the Docker Web Admin password?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run docker exec -it mineserve mineserve --data-dir /data --reset-admin to generate or set a new admin password."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header id="site-header" class="site-header">
+    <div class="container nav-inner" id="nav-inner">
+      <a href="../index.html" class="brand">
+        <img src="../assets/logo.svg" data-fallback-src="../assets/logo.png" alt="MineServe Logo" width="34" height="34">
+        <span>MineServe</span>
+        <span class="version-pill">v2.0.2</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html#features">Features</a>
+        <a href="../guides.html">Guides</a>
+        <a href="../changelog.html">Changelog</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Switch to light mode" title="Toggle Light / Dark theme">
+          <svg id="theme-icon-sun" class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17q-2.075 0-3.537-1.463T7 12t1.463-3.537T12 7t3.538 1.463T17 12t-1.463 3.538T12 17m-7-4H1v-2h4zm18 0h-4v-2h4zM11 5V1h2v4zm0 18v-4h2v4zM6.4 7.75L3.875 5.325L5.3 3.85l2.4 2.5zm12.3 12.4l-2.425-2.525L17.6 16.25l2.525 2.425zM16.25 6.4l2.425-2.525L20.15 5.3l-2.5 2.4zM3.85 18.7l2.525-2.425L7.75 17.6l-2.425 2.525z"/></svg>
+          <svg id="theme-icon-moon" class="ms-icon hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21q-3.75 0-6.375-2.625T3 12t2.625-6.375T12 3q.35 0 .688.025t.662.075q-1.025.725-1.638 1.888T11.1 7.5q0 2.25 1.575 3.825T16.5 12.9q1.375 0 2.525-.613T20.9 10.65q.05.325.075.662T21 12q0 3.75-2.625 6.375T12 21"/></svg>
+        </button>
+        <a href="../index.html#download" class="btn btn-tonal btn-sm">Download</a>
+      </div>
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation" aria-expanded="false">
+        <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-2h18v2zm0-5v-2h18v2zm0-5V6h18v2z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-shell">
+      <article class="doc-article">
+        <div class="doc-header">
+          <h1>Self-Host a Minecraft Server with Docker and Web Admin Panel</h1>
+          <div class="doc-meta">Multi-Arch (amd64 &amp; arm64) · Web-Only Mode · Updated for MineServe v2.0.2</div>
+        </div>
+
+        <p>If you run a Linux VPS, Unraid, TrueNAS, CasaOS, Proxmox, or a Raspberry Pi, <a href="../index.html" class="doc-link">MineServe</a> ships as a single multi-arch Docker image (<span class="mono">ghcr.io/devwithzachary/mineserve:latest</span>) running in Web-Only Mode. You get a full browser control panel, automatic Java management, Modrinth search, and built-in tunnels without wiring up MariaDB, Redis, or separate daemon containers.</p>
+
+        <section id="architecture" class="doc-section">
+          <h2>1. Single-Container Architecture</h2>
+          <ul>
+            <li><strong>Multi-Arch Native Image:</strong> Built for <span class="mono">linux/amd64</span> and <span class="mono">linux/arm64</span>.</li>
+            <li><strong>Embedded Web Admin UI:</strong> Live SSE console with Tab auto-complete, CPU/Memory/TPS charts, file manager with code editor, crash log analyzer, and embedded Squaremap viewer.</li>
+            <li><strong>11 Engines &amp; Automatic Java:</strong> PaperMC, Purpur, Folia, Fabric, NeoForge, Forge, Vanilla, Paper + GeyserMC cross-play, Bedrock Dedicated Server, Velocity, and BungeeCord with isolated Adoptium OpenJDK 8, 17, 21, and 25.</li>
+            <li><strong>Zero External Dependencies:</strong> Everything persists inside <span class="mono">/data</span>, including worlds, configs, Java runtimes, backups, and user accounts.</li>
+          </ul>
+        </section>
+
+        <section id="docker-run" class="doc-section">
+          <h2>2. Quick Start with Docker Run</h2>
+          <pre class="doc-code-block">docker run -d --name mineserve \
+  -p 8080:8080 -p 8081:8081 \
+  -p 25565:25565/tcp -p 25565:25565/udp -p 19132:19132/udp \
+  -v mineserve-data:/data \
+  ghcr.io/devwithzachary/mineserve:latest
+
+# Read the auto-generated admin password
+docker logs mineserve | head -n 40</pre>
+          <p>Open <span class="mono">http://&lt;your-server-ip&gt;:8080</span>, sign in with username <span class="mono">admin</span> and the generated password from the logs, and create your first server in the 2-step wizard.</p>
+        </section>
+
+        <section id="docker-compose" class="doc-section">
+          <h2>3. Production Docker Compose Setup</h2>
+          <p>Save the following <span class="mono">docker-compose.yml</span> for automatic restarts and clean upgrades:</p>
+          <pre class="doc-code-block">services:
+  mineserve:
+    image: ghcr.io/devwithzachary/mineserve:latest
+    container_name: mineserve
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+      - "25565:25565/tcp"
+      - "25565:25565/udp"
+      - "19132:19132/udp"
+    volumes:
+      - mineserve_data:/data
+
+volumes:
+  mineserve_data:</pre>
+          <pre class="doc-code-block">docker compose up -d
+docker compose logs mineserve | head -n 40</pre>
+          <p>If you ever forget the admin password, reset it from the host without touching your worlds:</p>
+          <pre class="doc-code-block">docker exec -it mineserve mineserve --data-dir /data --reset-admin</pre>
+        </section>
+
+        <section id="ports-and-backups" class="doc-section">
+          <h2>4. Ports, Backups &amp; Remote Access</h2>
+          <div class="compare-table-wrap">
+            <table class="compare-table" aria-label="MineServe Docker container port mappings">
+              <thead>
+                <tr>
+                  <th>Port</th>
+                  <th>Protocol</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="compare-highlight"><span class="mono">8080</span></td>
+                  <td>TCP</td>
+                  <td>MineServe Web Remote Admin panel</td>
+                </tr>
+                <tr>
+                  <td class="compare-highlight"><span class="mono">8081</span></td>
+                  <td>TCP</td>
+                  <td>Embedded Squaremap live world map viewer</td>
+                </tr>
+                <tr>
+                  <td class="compare-highlight"><span class="mono">25565</span></td>
+                  <td>TCP / UDP</td>
+                  <td>Minecraft Java Edition &amp; Velocity/BungeeCord proxies</td>
+                </tr>
+                <tr>
+                  <td class="compare-highlight"><span class="mono">19132</span></td>
+                  <td>UDP</td>
+                  <td>Bedrock Dedicated Server &amp; GeyserMC cross-play</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Multi-User RBAC:</strong> Invite friends or co-admins under <strong>Users &amp; Audit</strong> with Owner, Admin, Moderator, or Viewer roles and RFC-4180 CSV audit export.</li>
+            <li><strong>Automated Backups:</strong> Schedule cron snapshots and sync <span class="mono">.zip</span> archives off-box to Nextcloud/WebDAV or encrypted Cloudflare R2.</li>
+            <li><strong>No Port Forwarding Needed:</strong> Enable <strong>bore.pub</strong> or <strong>Playit.gg</strong> inside <strong>Management -&gt; Public Multiplayer Tunneling</strong> if your home lab sits behind CGNAT. See the <a href="host-minecraft-server-no-port-forwarding.html" class="doc-link">No Port Forwarding Guide</a> or compare panels in <a href="mineserve-vs-crafty-pterodactyl-aternos.html" class="doc-link">MineServe vs Crafty vs Pterodactyl</a>.</li>
+          </ul>
+        </section>
+      </article>
+
+      <aside class="doc-toc" aria-label="Table of Contents">
+        <div class="doc-toc-title">On This Page</div>
+        <nav>
+          <a href="#architecture">1. Container Architecture</a>
+          <a href="#docker-run">2. Quick Start (Docker Run)</a>
+          <a href="#docker-compose">3. Docker Compose</a>
+          <a href="#ports-and-backups">4. Ports &amp; Backups</a>
+          <a href="../guides.html">All Platform Guides</a>
+        </nav>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div>MineServe (GPL-3.0) · Not affiliated with Mojang or Microsoft.</div>
+        <div style="font-size: 12.5px; margin-top: 4px;">Operated by ZEDCEE LTD (Company No. 16425948) · 50 Princes Street, Ipswich, England, IP1 1RJ · <a href="mailto:devwithzachary@pm.me" class="doc-link">devwithzachary@pm.me</a></div>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../guides.html">Guides</a>
+        <a href="../changelog.html">Changelog</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+
+</html>

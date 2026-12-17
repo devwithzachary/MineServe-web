@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Host a Minecraft Server Without Port Forwarding (CGNAT &amp; Free Tunnels) - MineServe</title>
+  <meta name="description" content="Host a Minecraft Java or Bedrock server without router port forwarding. Compare bore.pub, Playit.gg, UPnP, and MineServe Cloud for CGNAT, dorms, and mobile hotspots.">
+  <link rel="canonical" href="https://mineserve.app/guides/host-minecraft-server-no-port-forwarding.html">
+
+  <meta property="og:title" content="How to Host a Minecraft Server Without Port Forwarding - MineServe">
+  <meta property="og:description" content="Let friends join your Minecraft server behind CGNAT, apartment Wi-Fi, or mobile data with built-in bore.pub and Playit.gg tunnels.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mineserve.app/guides/host-minecraft-server-no-port-forwarding.html">
+  <meta property="og:image" content="https://mineserve.app/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mineserve.app/assets/og-cover.png">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/mineserve-m3-tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="https://stats.devwithzachary.com/stats"
+    data-website-id="0f927c80-a65d-484a-ac6d-f5de10c83bec"
+    data-domains="mineserve.app"></script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mineserve_web_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "name": "How to Host a Minecraft Server Without Port Forwarding",
+        "description": "Use built-in bore.pub, Playit.gg, UPnP, or MineServe Cloud tunnels in MineServe to let friends join your Minecraft server without router configuration.",
+        "totalTime": "PT3M",
+        "supply": [
+          { "@type": "HowToSupply", "name": "MineServe (free GPL-3.0 app for Android, Windows, macOS, Linux, or Docker)" },
+          { "@type": "HowToSupply", "name": "Internet connection (including CGNAT, dorm Wi-Fi, or mobile hotspot)" }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Create and launch your server in MineServe",
+            "text": "Install MineServe, choose your Minecraft engine in the 2-step wizard, and start the server."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Select a built-in tunnel provider",
+            "text": "Open Management -> Public Multiplayer Tunneling (or Settings on Android) and choose bore.pub for Java TCP, Playit.gg for Java TCP and Bedrock UDP, or UPnP/NAT-PMP if your router supports it."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Copy and share your public address",
+            "text": "Copy the generated hostname and port from the Share Server dialog and send it to your friends."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I host a Minecraft server behind CGNAT without router access?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Outbound tunnels like bore.pub, Playit.gg, and MineServe Cloud connect from your device to a public relay, so friends can join even behind CGNAT, ISP-locked routers, university Wi-Fi, or mobile hotspots."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which tunnel works for Bedrock and Java + Bedrock cross-play?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Playit.gg (free) and MineServe Pro support UDP traffic required by Bedrock Dedicated Server and GeyserMC on port 19132 alongside Java TCP traffic on port 25565. bore.pub is TCP-only for Java Edition."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a tunnel safer than opening router ports manually?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A tunnel exposes only the single Minecraft server port through the relay instead of exposing your home IP address directly or leaving router firewall rules open."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header id="site-header" class="site-header">
+    <div class="container nav-inner" id="nav-inner">
+      <a href="../index.html" class="brand">
+        <img src="../assets/logo.svg" data-fallback-src="../assets/logo.png" alt="MineServe Logo" width="34" height="34">
+        <span>MineServe</span>
+        <span class="version-pill">v2.0.2</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html#features">Features</a>
+        <a href="../guides.html">Guides</a>
+        <a href="../changelog.html">Changelog</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Switch to light mode" title="Toggle Light / Dark theme">
+          <svg id="theme-icon-sun" class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17q-2.075 0-3.537-1.463T7 12t1.463-3.537T12 7t3.538 1.463T17 12t-1.463 3.538T12 17m-7-4H1v-2h4zm18 0h-4v-2h4zM11 5V1h2v4zm0 18v-4h2v4zM6.4 7.75L3.875 5.325L5.3 3.85l2.4 2.5zm12.3 12.4l-2.425-2.525L17.6 16.25l2.525 2.425zM16.25 6.4l2.425-2.525L20.15 5.3l-2.5 2.4zM3.85 18.7l2.525-2.425L7.75 17.6l-2.425 2.525z"/></svg>
+          <svg id="theme-icon-moon" class="ms-icon hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21q-3.75 0-6.375-2.625T3 12t2.625-6.375T12 3q.35 0 .688.025t.662.075q-1.025.725-1.638 1.888T11.1 7.5q0 2.25 1.575 3.825T16.5 12.9q1.375 0 2.525-.613T20.9 10.65q.05.325.075.662T21 12q0 3.75-2.625 6.375T12 21"/></svg>
+        </button>
+        <a href="../index.html#download" class="btn btn-tonal btn-sm">Download</a>
+      </div>
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation" aria-expanded="false">
+        <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-2h18v2zm0-5v-2h18v2zm0-5V6h18v2z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-shell">
+      <article class="doc-article">
+        <div class="doc-header">
+          <h1>How to Host a Minecraft Server Without Port Forwarding</h1>
+          <div class="doc-meta">CGNAT, Mobile Hotspots, Dorm Wi-Fi &amp; Home Routers · Updated for MineServe v2.0.2</div>
+        </div>
+
+        <p>Port forwarding is the #1 reason self-hosted Minecraft servers fail to let friends connect. Many ISPs now place home connections behind Carrier-Grade NAT (CGNAT), apartment and university networks lock router settings, and mobile data does not allow inbound ports at all. <a href="../index.html" class="doc-link">MineServe</a> bundles four zero-config networking methods so friends can join without you ever logging into a router admin page.</p>
+
+        <section id="why-it-fails" class="doc-section">
+          <h2>1. Why Traditional Port Forwarding Fails</h2>
+          <ul>
+            <li><strong>CGNAT (Carrier-Grade NAT):</strong> Fiber, 5G home internet, Starlink, and mobile carriers share one public IPv4 address across many customers, so router port forwarding rules never reach your machine.</li>
+            <li><strong>No Router Admin Access:</strong> Dorms, shared housing, and ISP-managed gateways often block port forwarding menus completely.</li>
+            <li><strong>Home IP Exposure:</strong> Opening port <span class="mono">25565</span> directly shares your residential IP address with every player who connects.</li>
+          </ul>
+          <p>An outbound tunnel solves all three problems: MineServe opens a connection outward to a relay node, and players connect to the relay's public address instead of your home IP.</p>
+        </section>
+
+        <section id="options" class="doc-section">
+          <h2>2. Compare Built-In No-Port-Forwarding Options</h2>
+          <div class="compare-table-wrap">
+            <table class="compare-table" aria-label="Compare built-in MineServe tunneling and port forwarding options">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Cost</th>
+                  <th>Protocols</th>
+                  <th>Works Behind CGNAT</th>
+                  <th>Address Type</th>
+                  <th>Best For</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="compare-highlight">bore.pub</td>
+                  <td>Free</td>
+                  <td>Java TCP</td>
+                  <td>Yes</td>
+                  <td><span class="mono">bore.pub:port</span></td>
+                  <td>Fastest 1-click Java Edition setup with no account</td>
+                </tr>
+                <tr>
+                  <td class="compare-highlight">Playit.gg</td>
+                  <td>Free</td>
+                  <td>Java TCP + Bedrock UDP</td>
+                  <td>Yes</td>
+                  <td><span class="mono">*.joinmc.link</span> / <span class="mono">*.at.ply.gg</span></td>
+                  <td>Bedrock, Paper + Geyser cross-play, and persistent free addresses</td>
+                </tr>
+                <tr>
+                  <td>UPnP / NAT-PMP</td>
+                  <td>Free</td>
+                  <td>TCP, UDP, or Both</td>
+                  <td>No</td>
+                  <td>Your public IP:<span class="mono">25565</span></td>
+                  <td>Lowest ping on standard home routers with UPnP enabled</td>
+                </tr>
+                <tr>
+                  <td>MineServe Cloud</td>
+                  <td>Optional Paid</td>
+                  <td>TCP (Plus) / TCP + UDP (Pro)</td>
+                  <td>Yes</td>
+                  <td><span class="mono">*.play.mineserve.app</span> / <span class="mono">*.playms.uk</span></td>
+                  <td>Custom vanity subdomains, remote HTTPS Web Admin, and R2 backups</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="step-by-step" class="doc-section">
+          <h2>3. Step-by-Step Setup in MineServe</h2>
+          <ol>
+            <li><strong>Install MineServe and create a server:</strong> Follow the <a href="host-minecraft-server-free.html" class="doc-link">Free Minecraft Server Guide</a> on Windows, macOS, Linux, Docker, or Android.</li>
+            <li><strong>Open networking settings:</strong> On Desktop or Web Admin, open <strong>Management -&gt; Public Multiplayer Tunneling</strong>. On Android, open your server's <strong>Settings</strong> tab.</li>
+            <li><strong>Pick the right tunnel for your edition:</strong>
+              <ul>
+                <li><strong>Java Edition (Paper, Fabric, Forge, Vanilla):</strong> Pick <strong>bore.pub</strong> for an instant random port with zero account setup, or <strong>Playit.gg</strong> for a persistent address.</li>
+                <li><strong>Bedrock or Cross-Play (Paper + Geyser):</strong> Pick <strong>Playit.gg</strong> (free) or <strong>MineServe Pro</strong> so UDP port <span class="mono">19132</span> is relayed alongside Java TCP port <span class="mono">25565</span>.</li>
+                <li><strong>Supported home router (no CGNAT):</strong> Toggle <strong>UPnP / NAT-PMP</strong> for direct peer latency without touching your router UI.</li>
+              </ul>
+            </li>
+            <li><strong>Share the address:</strong> Start the server and click <strong>Share Server</strong> to copy the public <span class="mono">host:port</span> or scan the QR / Bedrock join link.</li>
+          </ol>
+        </section>
+
+        <section id="troubleshooting" class="doc-section">
+          <h2>4. Troubleshooting Connection Issues</h2>
+          <ul>
+            <li><strong>Port conflict on startup:</strong> MineServe runs a pre-flight port check before launching and suggests a free local port if another process is already bound to <span class="mono">25565</span> or <span class="mono">19132</span>.</li>
+            <li><strong>Bedrock players cannot join a bore.pub address:</strong> <span class="mono">bore.pub</span> only tunnels TCP. Switch to <strong>Playit.gg</strong> or <strong>MineServe Pro</strong> for UDP Bedrock connections, and see our <a href="java-bedrock-crossplay-server.html" class="doc-link">Java + Bedrock Cross-Play Guide</a>.</li>
+            <li><strong>Server drops when Android screen locks:</strong> Set Android Battery Usage for MineServe to <strong>Unrestricted</strong> so the OS does not suspend the background tunnel.</li>
+            <li><strong>Hosting on a home server or NAS:</strong> If you run MineServe headless in Docker, check the <a href="docker-minecraft-server-web-panel.html" class="doc-link">Docker Web Admin Guide</a> for container port mappings.</li>
+          </ul>
+        </section>
+      </article>
+
+      <aside class="doc-toc" aria-label="Table of Contents">
+        <div class="doc-toc-title">On This Page</div>
+        <nav>
+          <a href="#why-it-fails">1. Why Port Forwarding Fails</a>
+          <a href="#options">2. Compare Options</a>
+          <a href="#step-by-step">3. Step-by-Step Setup</a>
+          <a href="#troubleshooting">4. Troubleshooting</a>
+          <a href="../guides.html">All Platform Guides</a>
+        </nav>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div>MineServe (GPL-3.0) · Not affiliated with Mojang or Microsoft.</div>
+        <div style="font-size: 12.5px; margin-top: 4px;">Operated by ZEDCEE LTD (Company No. 16425948) · 50 Princes Street, Ipswich, England, IP1 1RJ · <a href="mailto:devwithzachary@pm.me" class="doc-link">devwithzachary@pm.me</a></div>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../guides.html">Guides</a>
+        <a href="../changelog.html">Changelog</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+
+</html>

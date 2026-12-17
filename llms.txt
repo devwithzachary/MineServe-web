@@ -33,10 +33,12 @@
 
 - [Home](https://mineserve.app/): Overview, downloads, engine matrix, and FAQ
 - [How to Easily Host a Free Minecraft Server](https://mineserve.app/guides/host-minecraft-server-free.html): Platform-by-platform quick start without port forwarding
+- [How to Host a Minecraft Server Without Port Forwarding](https://mineserve.app/guides/host-minecraft-server-no-port-forwarding.html): CGNAT, mobile hotspots, bore.pub, Playit.gg, UPnP, and MineServe Cloud compared
+- [Self-Host a Minecraft Server with Docker and Web Admin](https://mineserve.app/guides/docker-minecraft-server-web-panel.html): Single-container multi-arch Docker Compose setup and port reference
 - [MineServe vs Crafty Controller vs Pterodactyl vs Aternos](https://mineserve.app/guides/mineserve-vs-crafty-pterodactyl-aternos.html): Neutral comparison and when to choose each tool
 - [Java + Bedrock Cross-Play Server Guide](https://mineserve.app/guides/java-bedrock-crossplay-server.html): Paper + GeyserMC setup and networking
 - [Android Minecraft Server (No Root) Guide](https://mineserve.app/guides/android-minecraft-server-no-root.html): Rootless PRoot Ubuntu hosting on phones and tablets
 - [Platform Quick Start Guides](https://mineserve.app/guides.html): APT/RPM repos, CLI flags, Docker Compose, and firewall rules
-- [Release Changelog](https://mineserve.app/changelog.html): Full release history (current: v2.0.0)
+- [Release Changelog](https://mineserve.app/changelog.html): Full release history (current: v2.0.2)
 - [Extended Reference for AI Agents](https://mineserve.app/llms-full.txt): Complete engine table, CLI flags, RBAC roles, and technical specs
 - [GitHub Repository](https://github.com/devwithzachary/MineServe): Source code, issue tracker, and releases

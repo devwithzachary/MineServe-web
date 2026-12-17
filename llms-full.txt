@@ -2,7 +2,7 @@
 
 > MineServe is a free, GPL-3.0 open-source Minecraft server manager for Android (rootless), Windows, macOS, Linux, and Docker with a built-in Web Admin panel and zero-config tunnels.
 
-Current Version: v2.0.0
+Current Version: v2.0.2
 License: GNU General Public License v3.0 (GPL-3.0), zero ads, no tracking, no spam.
 Website: https://mineserve.app
 GitHub: https://github.com/devwithzachary/MineServe
