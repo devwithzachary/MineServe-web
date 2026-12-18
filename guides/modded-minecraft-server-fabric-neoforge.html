@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Host a Free Fabric, Forge, or NeoForge Modpack Server (.mrpack) - MineServe</title>
+  <meta name="description" content="Create a free Fabric, Forge, or NeoForge modded Minecraft server with automatic Java selection, .mrpack client-mod filtering, Modrinth installs, and automated backups.">
+  <link rel="canonical" href="https://mineserve.app/guides/modded-minecraft-server-fabric-neoforge.html">
+
+  <meta property="og:title" content="Host a Free Fabric, Forge, or NeoForge Modpack Server (.mrpack) - MineServe">
+  <meta property="og:description" content="Import Modrinth .mrpack modpacks with automatic client-only mod filtering, matching OpenJDK versions, and crash quick-fixes.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mineserve.app/guides/modded-minecraft-server-fabric-neoforge.html">
+  <meta property="og:image" content="https://mineserve.app/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mineserve.app/assets/og-cover.png">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/mineserve-m3-tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="https://stats.devwithzachary.com/stats"
+    data-website-id="0f927c80-a65d-484a-ac6d-f5de10c83bec"
+    data-domains="mineserve.app"></script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mineserve_web_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "name": "Host a Modded Fabric, Forge, or NeoForge Server with MineServe",
+        "description": "Set up a modded Minecraft server or import a Modrinth .mrpack archive with automatic OpenJDK matching and client-mod filtering.",
+        "totalTime": "PT4M",
+        "supply": [
+          { "@type": "HowToSupply", "name": "MineServe (Windows, macOS, Linux, Docker, or Android)" },
+          { "@type": "HowToSupply", "name": "4 GB to 8 GB+ RAM depending on modpack size" }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Choose Fabric, NeoForge, or Forge in the wizard",
+            "text": "Pick your mod loader or import a .mrpack modpack directly in step 1 of server creation."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Let MineServe match OpenJDK and filter client-only mods",
+            "text": "MineServe provisions OpenJDK 8, 17, 21, or 25 automatically and disables client-only mods as .jar.disabled so the server boots cleanly."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Pre-generate chunks and schedule off-device backups",
+            "text": "Run chunk pre-generation in World & Map and enable scheduled WebDAV or encrypted Cloudflare R2 backups."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What happens if a .mrpack modpack contains client-only mods?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MineServe automatically inspects modpack metadata and renames client-only mods to .jar.disabled during import so mods like Iris, Sodium, or ModMenu do not crash your dedicated server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Java version do modded Minecraft servers need?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MineServe selects the right Adoptium OpenJDK automatically: Java 8 for 1.12.2 and older Forge packs, Java 17 for 1.18-1.20.4, and Java 21 for 1.20.5+."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header id="site-header" class="site-header">
+    <div class="container nav-inner" id="nav-inner">
+      <a href="../index.html" class="brand">
+        <img src="../assets/logo.svg" data-fallback-src="../assets/logo.png" alt="MineServe Logo" width="34" height="34">
+        <span>MineServe</span>
+        <span class="version-pill">v2.0.2</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html#features">Features</a>
+        <a href="../guides.html">Guides</a>
+        <a href="../changelog.html">Changelog</a>
+        <a href="../hosting.html">Hosting</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Switch to light mode" title="Toggle Light / Dark theme">
+          <svg id="theme-icon-sun" class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17q-2.075 0-3.537-1.463T7 12t1.463-3.537T12 7t3.538 1.463T17 12t-1.463 3.538T12 17m-7-4H1v-2h4zm18 0h-4v-2h4zM11 5V1h2v4zm0 18v-4h2v4zM6.4 7.75L3.875 5.325L5.3 3.85l2.4 2.5zm12.3 12.4l-2.425-2.525L17.6 16.25l2.525 2.425zM16.25 6.4l2.425-2.525L20.15 5.3l-2.5 2.4zM3.85 18.7l2.525-2.425L7.75 17.6l-2.425 2.525z"/></svg>
+          <svg id="theme-icon-moon" class="ms-icon hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21q-3.75 0-6.375-2.625T3 12t2.625-6.375T12 3q.35 0 .688.025t.662.075q-1.025.725-1.638 1.888T11.1 7.5q0 2.25 1.575 3.825T16.5 12.9q1.375 0 2.525-.613T20.9 10.65q.05.325.075.662T21 12q0 3.75-2.625 6.375T12 21"/></svg>
+        </button>
+        <a href="../index.html#download" class="btn btn-tonal btn-sm">Download</a>
+      </div>
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation" aria-expanded="false">
+        <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-2h18v2zm0-5v-2h18v2zm0-5V6h18v2z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-shell">
+      <article class="doc-article">
+        <div class="doc-header">
+          <h1>Host a Free Fabric, Forge, or NeoForge Modpack Server (.mrpack)</h1>
+          <div class="doc-meta">Automatic Java Matching, Client-Mod Filtering &amp; Crash Quick-Fixes · MineServe v2.0.2</div>
+        </div>
+
+        <p>Setting up a modded Minecraft server manually usually breaks on two things: installing the wrong Java version and client-only mods crashing the server on boot. <a href="../index.html" class="doc-link">MineServe</a> automates both across Windows, macOS, Linux, Docker, and Android.</p>
+
+        <section id="features" class="doc-section">
+          <h2>1. Built-In Modded Server Automation</h2>
+          <ul>
+            <li><strong>Automatic OpenJDK Provisioning:</strong> Java 8 (1.12.2 and older Forge), Java 17 (1.18-1.20.4), Java 21 (1.20.5+), and Java 25 are downloaded and isolated automatically per server.</li>
+            <li><strong>Modrinth Browser &amp; Upload Validation:</strong> Search and install mods directly inside Content, and get instant warnings if an uploaded <span class="mono">.jar</span> targets the wrong mod loader or is client-only.</li>
+            <li><strong>.mrpack Client-Only Mod Filtering:</strong> Import any Modrinth <span class="mono">.mrpack</span> modpack; client-only mods are automatically renamed to <span class="mono">.jar.disabled</span> so dedicated servers start cleanly.</li>
+            <li><strong>Crash Log Analyzer &amp; Chunk Pre-Gen:</strong> Detect missing dependencies, mismatched Java versions, or EULA/port issues with one-click fixes, and pre-generate chunks before players explore.</li>
+          </ul>
+        </section>
+
+        <section id="ram" class="doc-section">
+          <h2>2. Modded RAM &amp; Backup Recommendations</h2>
+          <div class="compare-table-wrap">
+            <table class="compare-table" aria-label="Recommended RAM for modded Minecraft servers">
+              <thead>
+                <tr>
+                  <th>Modpack Size</th>
+                  <th>Recommended RAM</th>
+                  <th>Best Engine</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Vanilla+ / Optimization (20-60 mods)</td>
+                  <td>3 GB to 4 GB</td>
+                  <td>FabricMC + Lithium</td>
+                </tr>
+                <tr>
+                  <td>Medium Modpacks (80-180 mods)</td>
+                  <td>6 GB to 8 GB</td>
+                  <td>FabricMC or NeoForge</td>
+                </tr>
+                <tr>
+                  <td>Heavy Kitchen-Sink Packs (200+ mods)</td>
+                  <td>8 GB to 12 GB+</td>
+                  <td>NeoForge or Forge</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Modded worlds grow quickly and are painful to lose. Schedule automated off-device <span class="mono">.zip</span> snapshots via Nextcloud/WebDAV (free), or use <a href="https://cloud.mineserve.app/?intent=trial" target="_blank" rel="noopener noreferrer" class="doc-link">MineServe Cloud</a> (10 GB on Plus with a 7-day no-card trial, 50 GB on Pro) for encrypted Cloudflare R2 backups and a clean <span class="mono">*.play.mineserve.app</span> address.</p>
+        </section>
+      </article>
+
+      <aside class="doc-toc" aria-label="Table of Contents">
+        <div class="doc-toc-title">On This Page</div>
+        <nav>
+          <a href="#features">1. Modded Automation</a>
+          <a href="#ram">2. RAM &amp; Backups</a>
+          <a href="host-minecraft-server-free.html">Free Server Quick Start</a>
+          <a href="custom-minecraft-server-domain.html">Custom Server Domains</a>
+          <a href="../guides.html">All Platform Guides</a>
+        </nav>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div>MineServe (GPL-3.0) · Not affiliated with Mojang or Microsoft.</div>
+        <div style="font-size: 12.5px; margin-top: 4px;">Operated by ZEDCEE LTD (Company No. 16425948) · 50 Princes Street, Ipswich, England, IP1 1RJ · <a href="mailto:devwithzachary@pm.me" class="doc-link">devwithzachary@pm.me</a></div>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../guides.html">Guides</a>
+        <a href="../hosting.html">Managed Hosting</a>
+        <a href="../changelog.html">Changelog</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+
+</html>

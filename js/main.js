@@ -164,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
       screens: [
         {
           label: "Console & Workspace",
-          src: "assets/screenshots/desktop.png",
+          src: "assets/screenshots/desktop.webp",
           alt: "MineServe desktop Minecraft server manager showing live console and telemetry"
         }
       ]
@@ -178,17 +178,17 @@ document.addEventListener("DOMContentLoaded", () => {
         {
           label: "Core Screens",
           screens: [
-            { label: "Dashboard", src: "assets/screenshots/dashboard.png", alt: "MineServe Android dashboard showing local Minecraft servers" },
-            { label: "Live Console", src: "assets/screenshots/console.png", alt: "MineServe Android PTY server console and quick macros" },
-            { label: "Performance", src: "assets/screenshots/server_detail.png", alt: "MineServe Android CPU, RAM, and TPS telemetry" }
+            { label: "Dashboard", src: "assets/screenshots/dashboard.webp", alt: "MineServe Android dashboard showing local Minecraft servers" },
+            { label: "Live Console", src: "assets/screenshots/console.webp", alt: "MineServe Android PTY server console and quick macros" },
+            { label: "Performance", src: "assets/screenshots/server_detail.webp", alt: "MineServe Android CPU, RAM, and TPS telemetry" }
           ]
         },
         {
           label: "Tools & Setup",
           screens: [
-            { label: "Modrinth Browser", src: "assets/screenshots/plugins_search.png", alt: "MineServe Modrinth plugin and mod browser on Android" },
-            { label: "Networking & Tunnels", src: "assets/screenshots/settings_tab.png", alt: "MineServe UPnP, bore.pub, Playit.gg, and Cloud tunneling" },
-            { label: "App Settings", src: "assets/screenshots/settings.png", alt: "MineServe Android theme, Cloud sync, and container runtime settings" }
+            { label: "Modrinth Browser", src: "assets/screenshots/plugins_search.webp", alt: "MineServe Modrinth plugin and mod browser on Android" },
+            { label: "Networking & Tunnels", src: "assets/screenshots/settings_tab.webp", alt: "MineServe UPnP, bore.pub, Playit.gg, and Cloud tunneling" },
+            { label: "App Settings", src: "assets/screenshots/settings.webp", alt: "MineServe Android theme, Cloud sync, and container runtime settings" }
           ]
         }
       ]
@@ -201,7 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
       screens: [
         {
           label: "Console & Web Admin",
-          src: "assets/screenshots/webui.png",
+          src: "assets/screenshots/webui.webp",
           alt: "MineServe browser Web Admin panel managing a running PaperMC server"
         }
       ]
@@ -240,6 +240,11 @@ document.addEventListener("DOMContentLoaded", () => {
       stageImg.classList.remove("hidden");
     });
     stageImg.addEventListener("error", () => {
+      if (stageImg.src.endsWith(".webp") && !stageImg.dataset.pngTried) {
+        stageImg.dataset.pngTried = "1";
+        stageImg.src = stageImg.src.replace(/\.webp$/, ".png");
+        return;
+      }
       stageImg.classList.add("hidden");
       stageFallback.classList.remove("hidden");
     });
@@ -253,6 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
     phoneGrid.classList.add("hidden");
     stageFallback.classList.add("hidden");
     if (fallbackPath) fallbackPath.textContent = screen.src;
+    delete stageImg.dataset.pngTried;
     stageImg.classList.remove("hidden");
     stageImg.alt = screen.alt;
     stageImg.src = screen.src;
@@ -273,6 +279,13 @@ document.addEventListener("DOMContentLoaded", () => {
       img.src = item.src;
       img.alt = item.alt;
       img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener("error", () => {
+        if (img.src.endsWith(".webp") && !img.dataset.pngTried) {
+          img.dataset.pngTried = "1";
+          img.src = img.src.replace(/\.webp$/, ".png");
+        }
+      });
 
       const label = document.createElement("span");
       label.className = "showcase-phone-label";

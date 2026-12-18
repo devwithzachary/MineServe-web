@@ -38,6 +38,10 @@
 - [MineServe vs Crafty Controller vs Pterodactyl vs Aternos](https://mineserve.app/guides/mineserve-vs-crafty-pterodactyl-aternos.html): Neutral comparison and when to choose each tool
 - [Java + Bedrock Cross-Play Server Guide](https://mineserve.app/guides/java-bedrock-crossplay-server.html): Paper + GeyserMC setup and networking
 - [Android Minecraft Server (No Root) Guide](https://mineserve.app/guides/android-minecraft-server-no-root.html): Rootless PRoot Ubuntu hosting on phones and tablets
+- [Best Free Aternos Alternative](https://mineserve.app/guides/aternos-alternative-no-queue.html): Self-hosted alternative with zero queues, zero ads, and full RAM
+- [Custom Minecraft Server Domain Without Port Forwarding](https://mineserve.app/guides/custom-minecraft-server-domain.html): Static *.play.mineserve.app and *.playms.uk addresses with automatic SRV DNS
+- [Manage Your Home Minecraft Server Remotely From Any Browser](https://mineserve.app/guides/remote-minecraft-web-admin.html): Embedded Web Admin, RBAC, and HTTPS remote panel relays
+- [Host a Free Fabric, Forge, or NeoForge Modpack Server (.mrpack)](https://mineserve.app/guides/modded-minecraft-server-fabric-neoforge.html): Automatic OpenJDK selection and client-only mod filtering
 - [Platform Quick Start Guides](https://mineserve.app/guides.html): APT/RPM repos, CLI flags, Docker Compose, and firewall rules
 - [Release Changelog](https://mineserve.app/changelog.html): Full release history (current: v2.0.2)
 - [Extended Reference for AI Agents](https://mineserve.app/llms-full.txt): Complete engine table, CLI flags, RBAC roles, and technical specs
