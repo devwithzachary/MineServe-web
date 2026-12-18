@@ -368,19 +368,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  const trackWebEvent = (name, data) => {
+    try {
+      if (typeof window.umami?.track === "function") {
+        if (data) window.umami.track(name, data);
+        else window.umami.track(name);
+      }
+    } catch (_) { /* Ignore blocked analytics */ }
+  };
+
   // Localized pricing display (matching Stripe Adaptive Pricing estimates)
   const pricingTable = {
-    GBP: { code: "GBP", free: "£0", plus: "£2.99", plusYearly: "£29.99", pro: "£6.99", proYearly: "£69.99" },
-    USD: { code: "USD", free: "$0", plus: "$3.99", plusYearly: "$39.99", pro: "$8.99", proYearly: "$89.99" },
-    EUR: { code: "EUR", free: "€0", plus: "€3.49", plusYearly: "€34.99", pro: "€7.99", proYearly: "€79.99" },
-    CAD: { code: "CAD", free: "CA$0", plus: "CA$5.49", plusYearly: "CA$54.99", pro: "CA$12.49", proYearly: "CA$124.99" },
-    AUD: { code: "AUD", free: "A$0", plus: "A$5.99", plusYearly: "A$59.99", pro: "A$13.99", proYearly: "A$139.99" },
-    NZD: { code: "NZD", free: "NZ$0", plus: "NZ$6.49", plusYearly: "NZ$64.99", pro: "NZ$14.99", proYearly: "NZ$149.99" },
-    BRL: { code: "BRL", free: "R$0", plus: "R$21.90", plusYearly: "R$219", pro: "R$49.90", proYearly: "R$499" },
-    INR: { code: "INR", free: "₹0", plus: "₹319", plusYearly: "₹3,190", pro: "₹749", proYearly: "₹7,490" },
-    JPY: { code: "JPY", free: "¥0", plus: "¥590", plusYearly: "¥5,900", pro: "¥1,390", proYearly: "¥13,900" },
-    PLN: { code: "PLN", free: "0 zł", plus: "14.99 zł", plusYearly: "149.99 zł", pro: "34.99 zł", proYearly: "349.99 zł" },
-    SEK: { code: "SEK", free: "0 kr", plus: "39 kr", plusYearly: "399 kr", pro: "89 kr", proYearly: "899 kr" }
+    GBP: { code: "GBP", free: "£0", plus: "£2.99", plusYearly: "£29.99", pro: "£6.99", proYearly: "£69.99", managed: "£10+" },
+    USD: { code: "USD", free: "$0", plus: "$3.99", plusYearly: "$39.99", pro: "$8.99", proYearly: "$89.99", managed: "$12+" },
+    EUR: { code: "EUR", free: "€0", plus: "€3.49", plusYearly: "€34.99", pro: "€7.99", proYearly: "€79.99", managed: "€11+" },
+    CAD: { code: "CAD", free: "CA$0", plus: "CA$5.49", plusYearly: "CA$54.99", pro: "CA$12.49", proYearly: "CA$124.99", managed: "CA$16+" },
+    AUD: { code: "AUD", free: "A$0", plus: "A$5.99", plusYearly: "A$59.99", pro: "A$13.99", proYearly: "A$139.99", managed: "A$18+" },
+    NZD: { code: "NZD", free: "NZ$0", plus: "NZ$6.49", plusYearly: "NZ$64.99", pro: "NZ$14.99", proYearly: "NZ$149.99", managed: "NZ$20+" },
+    BRL: { code: "BRL", free: "R$0", plus: "R$21.90", plusYearly: "R$219", pro: "R$49.90", proYearly: "R$499", managed: "R$60+" },
+    INR: { code: "INR", free: "₹0", plus: "₹319", plusYearly: "₹3,190", pro: "₹749", proYearly: "₹7,490", managed: "₹999+" },
+    JPY: { code: "JPY", free: "¥0", plus: "¥590", plusYearly: "¥5,900", pro: "¥1,390", proYearly: "¥13,900", managed: "¥1,600+" },
+    PLN: { code: "PLN", free: "0 zł", plus: "14.99 zł", plusYearly: "149.99 zł", pro: "34.99 zł", proYearly: "349.99 zł", managed: "45+ zł" },
+    SEK: { code: "SEK", free: "0 kr", plus: "39 kr", plusYearly: "399 kr", pro: "89 kr", proYearly: "899 kr", managed: "120+ kr" }
   };
 
   function detectWebPricing() {
@@ -413,6 +422,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const toggleYearlyBtn = document.getElementById("web-toggle-yearly");
   const noteEl = document.getElementById("web-currency-note");
 
+  const comparePlusHeader = document.getElementById("web-compare-plus-header");
+  const compareManagedHeader = document.getElementById("web-compare-managed-header");
+
   function renderWebPricing(interval) {
     const isYearly = interval === "yearly";
     if (freeEl) freeEl.textContent = p.free;
@@ -420,6 +432,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (proEl) proEl.textContent = isYearly ? p.proYearly : p.pro;
     if (periodPlusEl) periodPlusEl.textContent = isYearly ? "/ year" : "/ month";
     if (periodProEl) periodProEl.textContent = isYearly ? "/ year" : "/ month";
+    if (comparePlusHeader) comparePlusHeader.textContent = `MineServe Plus (${p.plus}/mo)`;
+    if (compareManagedHeader) compareManagedHeader.textContent = `Managed Hosts (${p.managed}/mo)`;
     if (toggleMonthlyBtn) {
       toggleMonthlyBtn.classList.toggle("active", !isYearly);
       toggleMonthlyBtn.setAttribute("aria-selected", !isYearly ? "true" : "false");
@@ -441,6 +455,87 @@ document.addEventListener("DOMContentLoaded", () => {
     noteEl.textContent = `Estimated local pricing (${p.code}) - Stripe Checkout confirms your exact local currency.`;
     noteEl.classList.remove("hidden");
   }
+
+  // Live Subdomain Availability Checker on mineserve.app/#cloud
+  const subInput = document.getElementById("web-sub-input");
+  const subDomainSel = document.getElementById("web-sub-domain");
+  const subCheckBtn = document.getElementById("web-sub-check-btn");
+  const subResultEl = document.getElementById("web-sub-result");
+
+  const escapeWebHtml = (str) => String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+  const runWebSubdomainCheck = async () => {
+    if (!subInput || !subResultEl) return;
+    const sub = (subInput.value || "").trim().toLowerCase();
+    const domain = subDomainSel ? subDomainSel.value : "play.mineserve.app";
+    if (!sub) {
+      subResultEl.className = "cloud-checker-result is-warn";
+      subResultEl.textContent = "Enter a server name (e.g. my-smp) to check availability.";
+      return;
+    }
+    const isLocalHost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.hostname.includes("staging");
+    const apiBase = isLocalHost ? "https://api-staging.mineserve.app" : "https://api.mineserve.app";
+    subResultEl.className = "cloud-checker-result";
+    subResultEl.textContent = `Checking ${sub}.${domain}...`;
+    trackWebEvent("web-subdomain-check", { domain });
+    try {
+      const res = await fetch(`${apiBase}/v1/tunnels/check?subdomain=${encodeURIComponent(sub)}&domain=${encodeURIComponent(domain)}`);
+      const data = await res.json();
+      if (data.available) {
+        const intent = domain === "playms.uk" ? "pro" : "trial";
+        const ctaLabel = domain === "playms.uk" ? "Claim with Pro" : "Claim Free for 7 Days";
+        const claimUrl = `https://cloud.mineserve.app/?intent=${intent}&sub=${encodeURIComponent(sub)}&domain=${encodeURIComponent(domain)}`;
+        subResultEl.className = "cloud-checker-result is-ok";
+        subResultEl.innerHTML = `<span><strong class="mono">${escapeWebHtml(data.hostname)}</strong> is available!</span><a href="${claimUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="web-sub-claim-link">${ctaLabel}</a>`;
+        document.getElementById("web-sub-claim-link")?.addEventListener("click", () => {
+          trackWebEvent("web-subdomain-claim-click", { domain, intent });
+        });
+      } else {
+        subResultEl.className = "cloud-checker-result is-warn";
+        subResultEl.textContent = data.reason || `${data.hostname || sub} is not available.`;
+      }
+    } catch (_) {
+      subResultEl.className = "cloud-checker-result is-error";
+      subResultEl.textContent = "Unable to check availability right now. Please try again.";
+    }
+  };
+
+  if (subCheckBtn) {
+    subCheckBtn.addEventListener("click", runWebSubdomainCheck);
+  }
+  if (subInput) {
+    subInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        runWebSubdomainCheck();
+      }
+    });
+  }
+
+  // Homepage funnel click tracking
+  document.getElementById("hero-primary-download")?.addEventListener("click", () => {
+    trackWebEvent("hero-download-click", { os: detectedOs });
+  });
+  document.querySelectorAll('#cloud a[href*="cloud.mineserve.app"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      trackWebEvent("cloud-cta-click", { href: link.getAttribute("href") || "" });
+    });
+  });
+  document.querySelectorAll(".guide-link-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      trackWebEvent("guide-card-click", { href: card.getAttribute("href") || "" });
+    });
+  });
+  document.querySelectorAll("a[data-asset-match]").forEach((link) => {
+    link.addEventListener("click", () => {
+      trackWebEvent("download-asset-click", { pattern: link.getAttribute("data-asset-match") || "" });
+    });
+  });
 
   // Resolve 1-click GitHub Release asset download URLs (cached in sessionStorage for 10 min)
   const applyReleaseAssets = (releases) => {

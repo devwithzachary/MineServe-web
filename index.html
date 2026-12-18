@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MineServe - Free Open-Source Minecraft Server Hosting App (Android, PC, Mac, Linux &amp; Docker)</title>
+  <title>MineServe - Free Self-Hosted Minecraft Server Manager</title>
   <meta name="description"
     content="Free, GPL-3.0 open-source Minecraft server hosting studio across Android (100% rootless), Windows, macOS, Linux, and Docker (Web Admin) with Java + Bedrock cross-play and built-in tunnels." />
   <link rel="canonical" href="https://mineserve.app/" />
@@ -38,7 +38,6 @@
 
   <link rel="stylesheet" href="css/mineserve-m3-tokens.css" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/hosting-waitlist.css" />
 
   <script defer src="https://stats.devwithzachary.com/stats"
     data-website-id="0f927c80-a65d-484a-ac6d-f5de10c83bec"
@@ -62,7 +61,7 @@
         "@type": "SoftwareApplication",
         "name": "MineServe",
         "applicationCategory": "GameApplication",
-        "operatingSystem": "Android, Linux, Windows, macOS",
+        "operatingSystem": "Android, Linux, Windows, macOS, Docker",
         "softwareVersion": "2.0.2",
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
         "url": "https://mineserve.app/",
@@ -172,7 +171,7 @@
         <a href="#download">Downloads</a>
         <a href="#engines">Engines</a>
         <a href="#cloud">Cloud</a>
-        <a href="#hosting">Hosting</a>
+        <a href="hosting.html">Hosting</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -893,15 +892,45 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
     <section id="cloud" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Optional Add-On</span>
-          <h2>MineServe Cloud: Custom Addresses &amp; Encrypted Backups</h2>
-          <p>MineServe is 100% free, ad-free, and GPL-3.0 open source forever. Subscribing to MineServe Cloud is optional and directly funds ongoing independent development.</p>
+          <span class="section-tag">MineServe Cloud</span>
+          <h2>Give Your Friends a Clean Address &amp; Control Your Server Anywhere</h2>
+          <p>Stop sharing changing random ports. Add a static custom address (<span class="mono">name.play.mineserve.app</span>), remote HTTPS Web Admin, and encrypted cloud backups to your self-hosted server. Try Plus free for 7 days with no credit card required.</p>
           <p id="web-currency-note" class="hidden" style="font-size: 13px; color: var(--md-sys-color-primary); margin-top: 8px;"></p>
-          <div style="display: flex; justify-content: center; margin-top: 16px;">
-            <div class="m3-segmented-row" role="tablist" aria-label="Billing interval">
-              <button type="button" class="m3-segmented-btn active" id="web-toggle-monthly" role="tab" aria-selected="true">Monthly</button>
-              <button type="button" class="m3-segmented-btn" id="web-toggle-yearly" role="tab" aria-selected="false">Yearly (Save ~17%)</button>
-            </div>
+        </div>
+
+        <div class="cloud-before-after">
+          <div class="cloud-ba-card">
+            <span class="cloud-ba-label">Free Local Only</span>
+            <div class="cloud-ba-value mono">bore.pub:41823</div>
+            <p class="cloud-ba-desc">Random port changes on restart, LAN-only Web Admin, and manual off-device backups.</p>
+          </div>
+          <div class="cloud-ba-card cloud-ba-card--after">
+            <span class="cloud-ba-label cloud-ba-label--after">With MineServe Cloud</span>
+            <div class="cloud-ba-value mono">my-smp.play.mineserve.app</div>
+            <p class="cloud-ba-desc">Static port 25565, remote <span class="mono">https://my-smp.panel.mineserve.app</span> Web Admin, and 10-50 GB encrypted R2 backups.</p>
+          </div>
+        </div>
+
+        <div class="cloud-checker-card">
+          <div class="cloud-checker-head">
+            <h3>Check Your Server Address</h3>
+            <p>See if your custom address is available before starting your 7-day no-card trial.</p>
+          </div>
+          <div class="cloud-checker-row">
+            <input id="web-sub-input" class="cloud-checker-input mono" type="text" placeholder="my-smp" aria-label="Desired server subdomain" />
+            <select id="web-sub-domain" class="cloud-checker-select mono" aria-label="Server domain">
+              <option value="play.mineserve.app">.play.mineserve.app (Plus)</option>
+              <option value="playms.uk">.playms.uk (Pro)</option>
+            </select>
+            <button type="button" id="web-sub-check-btn" class="btn btn-tonal">Check Availability</button>
+          </div>
+          <div id="web-sub-result" class="cloud-checker-result hidden" role="status" aria-live="polite"></div>
+        </div>
+
+        <div style="display: flex; justify-content: center; margin-bottom: 24px;">
+          <div class="m3-segmented-row" role="tablist" aria-label="Billing interval">
+            <button type="button" class="m3-segmented-btn active" id="web-toggle-monthly" role="tab" aria-selected="true">Monthly</button>
+            <button type="button" class="m3-segmented-btn" id="web-toggle-yearly" role="tab" aria-selected="false">Yearly (Save ~17%)</button>
           </div>
         </div>
 
@@ -970,8 +999,8 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
               <tr>
                 <th>Feature</th>
                 <th>Free Local (Bore / Playit)</th>
-                <th class="compare-highlight">MineServe Plus (£2.99/mo)</th>
-                <th>Managed Hosts (£10+/mo)</th>
+                <th id="web-compare-plus-header" class="compare-highlight">MineServe Plus (£2.99/mo)</th>
+                <th id="web-compare-managed-header">Managed Hosts (£10+/mo)</th>
               </tr>
             </thead>
             <tbody>
@@ -1014,114 +1043,7 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
             </tbody>
           </table>
         </div>
-      </div>
-    </section>
-
-    <!-- MineServe Managed Hosting (Early Access Waitlist) -->
-    <section id="hosting" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Early Access Waitlist</span>
-          <h2>MineServe Managed Hosting (24/7 Cloud Servers)</h2>
-          <p>Want your world online 24/7 without leaving your phone or PC powered on? Dedicated Ryzen hardware, 1:1 RAM (zero overselling), built-in Game DDoS protection, MineServe Cloud perks included, and 1-tap migration from the MineServe app.</p>
-        </div>
-
-        <div class="hosting-tiers-grid" role="group" aria-label="Target hosting tiers">
-          <button type="button" class="hosting-tier-card" data-plan-tier="2gb" aria-pressed="false">
-            <div>
-              <div class="hosting-tier-head">
-                <h3>Starter</h3>
-                <span class="badge-tag">2 GB RAM</span>
-              </div>
-              <div class="hosting-tier-price">£3.99 <span>/ mo</span></div>
-            </div>
-            <p class="hosting-tier-specs">10 GB NVMe, Vanilla or Paper SMP for 2 to 5 friends, Cloud perks included.</p>
-          </button>
-
-          <button type="button" class="hosting-tier-card is-selected" data-plan-tier="4gb" aria-pressed="true">
-            <div>
-              <div class="hosting-tier-head">
-                <h3>Standard</h3>
-                <span class="badge-tag">4 GB RAM</span>
-              </div>
-              <div class="hosting-tier-price">£7.99 <span>/ mo</span></div>
-            </div>
-            <p class="hosting-tier-specs">25 GB NVMe, Paper + plugins or Bedrock Geyser cross-play, Cloud perks included.</p>
-          </button>
-
-          <button type="button" class="hosting-tier-card" data-plan-tier="8gb" aria-pressed="false">
-            <div>
-              <div class="hosting-tier-head">
-                <h3>Modded</h3>
-                <span class="badge-tag">8 GB RAM</span>
-              </div>
-              <div class="hosting-tier-price">£14.99 <span>/ mo</span></div>
-            </div>
-            <p class="hosting-tier-specs">50 GB NVMe, Fabric, Forge, or NeoForge modpacks with automatic client-mod filtering.</p>
-          </button>
-
-          <button type="button" class="hosting-tier-card" data-plan-tier="16gb" aria-pressed="false">
-            <div>
-              <div class="hosting-tier-head">
-                <h3>Community</h3>
-                <span class="badge-tag">16 GB RAM</span>
-              </div>
-              <div class="hosting-tier-price">£28.99 <span>/ mo</span></div>
-            </div>
-            <p class="hosting-tier-specs">100 GB NVMe, heavy modpacks or Velocity multi-server proxy networks.</p>
-          </button>
-        </div>
-
-        <div class="waitlist-panel">
-          <div class="waitlist-panel-head">
-            <h3>Join the Early Access Waitlist</h3>
-            <p>Help us choose the first server regions and hardware. Zero spam: we only email you once when Early Access opens in your region.</p>
-          </div>
-
-          <form id="hosting-waitlist-form" novalidate>
-            <div class="waitlist-form-grid">
-              <div class="waitlist-field">
-                <label for="waitlist-email">Email Address</label>
-                <input id="waitlist-email" type="email" autocomplete="email" required placeholder="you@example.com" />
-              </div>
-              <div class="waitlist-field">
-                <label for="waitlist-region">Preferred Server Region</label>
-                <select id="waitlist-region">
-                  <option value="eu">Europe / UK</option>
-                  <option value="us-east">North America (US-East)</option>
-                  <option value="us-west">North America (US-West)</option>
-                  <option value="ap">Asia-Pacific (Singapore / Sydney)</option>
-                </select>
-              </div>
-              <div class="waitlist-field">
-                <label for="waitlist-plan">Target Plan</label>
-                <select id="waitlist-plan">
-                  <option value="2gb">Starter - 2 GB RAM (£3.99/mo)</option>
-                  <option value="4gb" selected>Standard - 4 GB RAM (£7.99/mo)</option>
-                  <option value="8gb">Modded - 8 GB RAM (£14.99/mo)</option>
-                  <option value="16gb">Community - 16 GB RAM (£28.99/mo)</option>
-                </select>
-              </div>
-              <div class="waitlist-field">
-                <label for="waitlist-billing">Preferred Billing Style</label>
-                <select id="waitlist-billing">
-                  <option value="monthly">Monthly Subscription (24/7)</option>
-                  <option value="payg">Pay-As-You-Go Credits (Auto-Sleep)</option>
-                </select>
-              </div>
-            </div>
-
-            <label class="waitlist-consent-row" for="waitlist-consent">
-              <input id="waitlist-consent" type="checkbox" required />
-              <span>Email me when MineServe Managed Hosting launches. Your address is stored separately from MineServe Cloud accounts and never used for marketing or spam (<a href="privacy.html#hosting-waitlist">Privacy Policy</a>).</span>
-            </label>
-
-            <div class="waitlist-actions">
-              <button id="waitlist-submit-btn" type="submit" class="btn btn-primary">Join Early Access Waitlist</button>
-            </div>
-            <div id="waitlist-feedback" class="waitlist-feedback hidden" role="status" aria-live="polite"></div>
-          </form>
-        </div>
+        <p class="cloud-trust-note">Local self-hosting stays 100% free, ad-free, and GPL-3.0 open source forever. MineServe Cloud is an optional companion add-on (not 24/7 hosting) - no card required for the 7-day trial, auto-expires cleanly with zero surprise charges.</p>
       </div>
     </section>
 
@@ -1139,6 +1061,16 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
             <span class="badge-tag">Quick Start</span>
             <h3>Host a Free Minecraft Server</h3>
             <p>3-step setup on Windows, macOS, Linux, Docker, or Android without manual port forwarding.</p>
+          </a>
+          <a href="guides/host-minecraft-server-no-port-forwarding.html" class="guide-link-card">
+            <span class="badge-tag">No Port Forwarding</span>
+            <h3>Host Behind CGNAT &amp; Hotspots</h3>
+            <p>Compare bore.pub, Playit.gg, UPnP, and MineServe Cloud when you cannot edit router settings.</p>
+          </a>
+          <a href="guides/docker-minecraft-server-web-panel.html" class="guide-link-card">
+            <span class="badge-tag">Docker</span>
+            <h3>Docker + Web Admin Panel</h3>
+            <p>Deploy a single multi-arch container with Docker Compose, RBAC, and Squaremap live maps.</p>
           </a>
           <a href="guides/mineserve-vs-crafty-pterodactyl-aternos.html" class="guide-link-card">
             <span class="badge-tag">2026 Comparison</span>
@@ -1239,6 +1171,7 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
       <div class="footer-links">
         <a href="guides.html">Guides</a>
         <a href="guides/mineserve-vs-crafty-pterodactyl-aternos.html">Comparisons</a>
+        <a href="hosting.html">Managed Hosting</a>
         <a href="changelog.html">Changelog</a>
         <a href="https://github.com/devwithzachary/MineServe" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://cloud.mineserve.app" target="_blank" rel="noopener noreferrer">MineServe Cloud</a>
@@ -1251,7 +1184,6 @@ docker exec -it mineserve mineserve --data-dir /data --reset-admin</div>
   </footer>
 
   <script src="js/main.js"></script>
-  <script src="js/hosting-waitlist.js" defer></script>
 </body>
 
 </html>
